@@ -38,14 +38,20 @@ main{max-width:1000px;margin:auto;padding-bottom:20px}
 #side{display:grid;gap:8px;align-content:start;width:100%;max-width:560px;margin:auto;padding:4px 14px 0}
 #meta{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:17px}#meta #tm{font-weight:600;font-variant-numeric:tabular-nums}#meta div{justify-self:end;display:flex}#meta button{padding:0 8px}#meta button:last-child{margin-right:-8px}
 #tools{display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border:1px solid var(--edge);border-radius:12px;width:100%;max-width:420px;margin:auto}#tools button{min-height:48px;padding:0}#tools #pk{color:#e9ab53}#tools :disabled{opacity:.4}
-#info{height:62px;font-size:15px;line-height:1.35}
-#sets{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:3px}#info button{flex:none;min-height:34px;padding:0 9px;background:var(--panel);letter-spacing:.05em}#info button.off{text-decoration:line-through;opacity:.45}
 #keys{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:14px;align-items:stretch}
 #pad{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:#c8c8c8;border-radius:10px;overflow:hidden}#pad button{background:#fff;color:var(--blue);border-radius:0;min-height:60px;padding:0;font:400 35px/1 var(--num);position:relative}#pad button:active{background:#e3eafa}
 #pad small{position:absolute;right:6px;bottom:5px;font:500 13px/1 "Baloo 2",sans-serif;color:#6a7079}#pad .full{color:#b4c2e4}#pad.n button{font:900 21px/1 var(--num);color:#000}#pad.n .full{color:#aaa}
 #strip{display:grid;background:var(--panel);border:1px solid var(--edge);border-radius:10px;overflow:hidden}#strip button{padding:0;border-radius:9px;font-size:14px;line-height:1.05}#sm{font:400 27px/1 var(--num)!important;color:#7ea2f0}#strip [aria-pressed=true]{background:#22305e;box-shadow:inset 0 0 10px 2px var(--blue)}#nt span{display:block;letter-spacing:.2em;padding-left:.2em}
 #hint{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:12px 14px}#hint h3{font-size:21px;margin-bottom:4px}#hint p{margin:0 0 10px}#hint div{display:flex;flex-wrap:wrap;gap:8px}#hint button{background:var(--bg)}#hint button.go{background:var(--blue);color:#fff}
-@media(max-width:899px){#side.h>:not(#hint):not(#meta){display:none}}
+@media(max-width:899px){
+#side.h>:not(#hint):not(#meta){display:none}
+/* board and controls share exactly one screen; the keypad takes whatever height is left */
+main{--h:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:max(var(--h),480px);padding:0 0 8px;display:flex;flex-direction:column}
+#bd{flex:none;max-width:min(560px,calc(var(--h) - 260px))}
+#side{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:0 12px}
+#meta,#tools{flex:none}#keys{flex:1;max-height:250px;min-height:0}#pad button{min-height:0;font-size:31px}#strip button{min-height:0}
+#hint{min-height:0;display:flex;flex-direction:column}#hint p{overflow-y:auto;overscroll-behavior:contain}#hint h3,#hint div{flex:none}
+}
 @media(min-width:900px){main{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:0 24px;padding-top:16px}}
 </style>
 <h1>Fiendish killer sudoku</h1>
@@ -54,7 +60,6 @@ main{max-width:1000px;margin:auto;padding-bottom:20px}
 <div id="side">
 <div id="meta"><span id="tm" aria-label="Time">0:00</span><span id="nm"></span><div><button id="ck">Check</button><button id="rs">Restart</button></div></div>
 <div id="tools"><button id="pk" aria-label="Puzzles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2.2H3zM3 10.9h18v2.2H3zM3 16.8h18V19H3z"/></svg></button><button id="un" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.62-3.62A8 8 0 0 1 20.1 16l2.37-.78A10.5 10.5 0 0 0 12.5 8z"/></svg></button><button id="re" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4 10.6A10.5 10.5 0 0 0 1.53 15.22L3.9 16a8 8 0 0 1 12.72-3.62L13 16h9V7z"/></svg></button><button id="hb" aria-label="Hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9zM12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"/></svg></button><button id="er" aria-label="Erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg></button></div>
-<div id="info" aria-live="polite"></div>
 <div id="keys"><div id="pad"></div><div id="strip"><button id="sm" aria-label="Enter digits">1</button><button id="nt" aria-label="Enter notes"><span>123</span><span>456</span><span>789</span></button><button id="fl" aria-label="Fill notes automatically">Auto<br>notes</button></div></div>
 <section id="hint" hidden aria-live="polite"></section>
 </div>
@@ -307,13 +312,7 @@ function draw(){
  [...$('pad').children].forEach((b,i)=>{b.className=cnt[i+1]>8?'full':'';b.lastChild.textContent=Math.max(0,9-cnt[i+1])});
  $('pad').classList.toggle('n',notes);$('nt').setAttribute('aria-pressed',notes);$('sm').setAttribute('aria-pressed',!notes);
  $('un').disabled=!undo.length;$('re').disabled=!redo.length;
- info();panel()}
-function info(){const a=[...sel],I=$('info');
- if(a.length===1){const i=P.of[cur],g=p.cages[i],have=g.cells.map(c=>s.v[c]).filter(Boolean),left=g.sum-have.reduce((x,y)=>x+y,0),hm=have.reduce((m,d)=>m|bit(d),0);
-  const cs=KS.combos(g.cells.length,g.sum).filter(m=>(m&hm)===hm),off=s.k[i]||[];
-  I.innerHTML=`Cage of ${g.cells.length} totals ${g.sum}${have.length&&left>0?`, ${left} left`:''}. Tap a set to cross it out.<div id="sets">${cs.map(m=>`<button data-m="${m}" class="${off.includes(m)?'off':''}">${DG[m].join('')}</button>`).join('')}</div>`}
- else{const full=p.cages.filter(g=>g.cells.every(c=>sel.has(c))),sum=full.reduce((x,g)=>x+g.sum,0),n=a.length-full.reduce((x,g)=>x+g.cells.length,0);
-  I.textContent=`${a.length} cells selected. ${full.length?`Complete cages inside total ${sum}`:'No complete cage inside'}, with ${n} loose cell${n===1?'':'s'}.`}}
+ panel()}
 function panel(){const h=$('hint');$('side').className=msg||H?'h':'';
  if(msg){h.hidden=false;h.innerHTML=`<h3>${msg.h}</h3><p>${msg.p}</p><div>${msg.b.map((b,i)=>`<button data-i="${i}" class="${i?'':'go'}">${b[0]}</button>`).join('')}</div>`;return}
  if(!H){h.hidden=true;return}
@@ -356,7 +355,6 @@ $('pad').onclick=e=>{const b=e.target.closest('button');if(b)enter(+b.dataset.d,
 $('un').onclick=()=>step1(undo,redo);$('re').onclick=()=>step1(redo,undo);$('er').onclick=erase;$('nt').onclick=()=>{notes=true;draw()};$('sm').onclick=()=>{notes=false;draw()};$('hb').onclick=hint;$('fl').onclick=fill;$('ck').onclick=check;
 $('rs').onclick=()=>say('Start No. '+p.no+' over?','This clears every digit, note and the timer.',[['Clear it',()=>{s=mem[p.id]=blank();undo=[];redo=[];save();clock()}],['Keep going',()=>{}]]);
 $('hint').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(msg){const f=msg.b[+b.dataset.i][1];msg=null;f();draw();return}const a=b.dataset.a;if(a==='show'){H.stage=2;draw()}else if(a==='do')applyHint();else{H=null;draw()}};
-$('info').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=P.of[cur],m=+b.dataset.m,o=s.k[i]||[];s.k[i]=o.includes(m)?o.filter(x=>x!==m):[...o,m];b.classList.toggle('off');save()};
 $('pk').onclick=picker;$('dx').onclick=()=>$('dg').close();$('dg').onclick=e=>{const b=e.target.closest('[data-id]');if(b){open(b.dataset.id);$('dg').close()}else if(e.target===$('dg'))$('dg').close()};
 const at=e=>{const r=bd.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*9|0,y=(e.clientY-r.top)/r.height*9|0;return x<0||y<0||x>8||y>8?-1:y*9+x};
 bd.onpointerdown=e=>{const c=at(e);if(c<0)return;bd.setPointerCapture(e.pointerId);drag=c;if(H)H=null;if(e.ctrlKey||e.metaKey||e.shiftKey){sel.has(c)&&sel.size>1?sel.delete(c):sel.add(c);cur=[...sel].at(-1)}else pick([c]);draw()};
@@ -375,6 +373,6 @@ hot?.ready?hot.ready(start):start(hot?.data);
 </script>
 <script>
 // Offline support, and a request that the browser keep saved games
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){let old=navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(old)location.reload();old=1});navigator.serviceWorker.register('sw.js').catch(()=>{})}
 navigator.storage?.persist?.().catch(()=>{});
 </script></body></html>
