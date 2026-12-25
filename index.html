@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fiendish killer sudoku</title>
+<meta name="description" content="48 extremely hard killer sudoku puzzles, each solvable by logic alone.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#33416f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fiendish">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;900&family=Baloo+2:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#33416f;--panel:#2c3862;--edge:#232d50;--ink:#c9d5ff;--blue:#4474d6;--num:Merriweather,"Noto Serif","Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0;color:#fff}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:8px;min-height:44px;padding:0 12px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,#bd:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+button svg{width:28px;height:28px;fill:currentColor;display:block;margin:auto}
+[hidden]{display:none!important}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+</style></head><body>
+<style>
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{max-width:1000px;margin:auto;padding-bottom:20px}
+#bd{position:relative;width:100%;max-width:min(560px,calc(100vh - 40px));aspect-ratio:1;margin:auto;display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr);border:2.5px solid #000;background:#fff;color:#000;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;container-type:inline-size}
+#bd>div{position:relative;background:#fff}
+#bd>div.same{background:#e3eafa}#bd>div.reg{background:#eef0f5}#bd>div.on{background:#cddaf7}
+#bd i{position:absolute;left:2%;top:1%;padding:0 .12em .08em 0;font:900 2.6cqw/1 var(--num);z-index:2;background:inherit}
+#bd b{position:absolute;inset:6% 0 0;display:grid;place-items:center;font:400 7.4cqw/1 var(--num);color:var(--blue);z-index:2}
+#bd .bad b{color:#d02020}
+#bd s{position:absolute;inset:21% 9% 7%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);text-decoration:none;font:900 2.7cqw/1 var(--num);place-items:center;z-index:2}
+#bd u{text-decoration:none}#bd u.hi{color:var(--blue)}#bd u.x{color:#d02020;text-decoration:line-through 2px}
+#bd svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#side{display:grid;gap:8px;align-content:start;width:100%;max-width:560px;margin:auto;padding:4px 14px 0}
+#meta{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:17px}#meta #tm{font-weight:600;font-variant-numeric:tabular-nums}#meta div{justify-self:end;display:flex}#meta button{padding:0 8px}#meta button:last-child{margin-right:-8px}
+#tools{display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border:1px solid var(--edge);border-radius:12px;width:100%;max-width:420px;margin:auto}#tools button{min-height:48px;padding:0}#tools #pk{color:#e9ab53}#tools :disabled{opacity:.4}
+#info{height:62px;font-size:15px;line-height:1.35}
+#sets{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:3px}#info button{flex:none;min-height:34px;padding:0 9px;background:var(--panel);letter-spacing:.05em}#info button.off{text-decoration:line-through;opacity:.45}
+#keys{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:14px;align-items:stretch}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:#c8c8c8;border-radius:10px;overflow:hidden}#pad button{background:#fff;color:var(--blue);border-radius:0;min-height:60px;padding:0;font:400 35px/1 var(--num);position:relative}#pad button:active{background:#e3eafa}
+#pad small{position:absolute;right:6px;bottom:5px;font:500 13px/1 "Baloo 2",sans-serif;color:#6a7079}#pad .full{color:#b4c2e4}#pad.n button{font:900 21px/1 var(--num);color:#000}#pad.n .full{color:#aaa}
+#strip{display:grid;background:var(--panel);border:1px solid var(--edge);border-radius:10px;overflow:hidden}#strip button{padding:0;border-radius:9px;font-size:14px;line-height:1.05}#sm{font:400 27px/1 var(--num)!important;color:#7ea2f0}#strip [aria-pressed=true]{background:#22305e;box-shadow:inset 0 0 10px 2px var(--blue)}#nt span{display:block;letter-spacing:.2em;padding-left:.2em}
+#hint{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:12px 14px}#hint h3{font-size:21px;margin-bottom:4px}#hint p{margin:0 0 10px}#hint div{display:flex;flex-wrap:wrap;gap:8px}#hint button{background:var(--bg)}#hint button.go{background:var(--blue);color:#fff}
+@media(max-width:899px){#side.h>:not(#hint):not(#meta){display:none}}
+@media(min-width:900px){main{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:0 24px;padding-top:16px}}
+</style>
+<h1>Fiendish killer sudoku</h1>
+<main>
+<div id="bd" tabindex="0" role="application" aria-label="Killer sudoku board. Arrow keys move, digits enter, shift with a digit adds a note."></div>
+<div id="side">
+<div id="meta"><span id="tm" aria-label="Time">0:00</span><span id="nm"></span><div><button id="ck">Check</button><button id="rs">Restart</button></div></div>
+<div id="tools"><button id="pk" aria-label="Puzzles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2.2H3zM3 10.9h18v2.2H3zM3 16.8h18V19H3z"/></svg></button><button id="un" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.62-3.62A8 8 0 0 1 20.1 16l2.37-.78A10.5 10.5 0 0 0 12.5 8z"/></svg></button><button id="re" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4 10.6A10.5 10.5 0 0 0 1.53 15.22L3.9 16a8 8 0 0 1 12.72-3.62L13 16h9V7z"/></svg></button><button id="hb" aria-label="Hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9zM12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"/></svg></button><button id="er" aria-label="Erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg></button></div>
+<div id="info" aria-live="polite"></div>
+<div id="keys"><div id="pad"></div><div id="strip"><button id="sm" aria-label="Enter digits">1</button><button id="nt" aria-label="Enter notes"><span>123</span><span>456</span><span>789</span></button><button id="fl" aria-label="Fill notes automatically">Auto<br>notes</button></div></div>
+<section id="hint" hidden aria-live="polite"></section>
+</div>
+</main>
+<style>
+#why{background:var(--panel);padding:28px max(16px,calc(50vw - 484px)) 40px}#why h2{font-size:28px}#why>p{max-width:64ch}
+#tech{display:grid;gap:14px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:20px}
+#tech div{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-content:start}#tech b,#tech em{font-size:17px;font-weight:600;font-style:normal;color:#fff}#tech span{grid-column:1/-1;height:5px;background:var(--bg);margin:2px 0 5px}#tech span::before{content:"";display:block;height:100%;width:var(--w);background:var(--blue)}#tech p{grid-column:1/-1;margin:0;font-size:15px;line-height:1.4}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(640px,100vw);max-width:none;max-height:92dvh;border-radius:12px;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#141a30b0}
+#dh{position:sticky;top:0;background:var(--panel);display:flex;justify-content:space-between;align-items:center;padding:6px 16px;z-index:1}#dh h2{font-size:24px}
+#ls{padding:0 16px 20px}#ls h3{font-size:20px;margin-top:18px}#ls p{margin:2px 0 8px;font-size:15px}
+#ls section{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+#ls section button{text-align:left;padding:8px 12px;line-height:1.3;font-size:14px;background:var(--panel)}#ls section b{display:block;font-size:18px;font-weight:600;color:#fff}#ls .cur{outline:2px solid var(--ink)}#ls .done b::after{content:" ✓"}
+</style>
+<section id="why"><h2>What this puzzle demands</h2><p id="wt"></p><div id="tech"></div></section>
+<dialog id="dg" aria-label="Puzzles"><div id="dh"><h2>Puzzles</h2><button id="dx">Close</button></div><div id="ls"></div></dialog>
+<script>
+// Killer sudoku logic solver. No guessing, no chains, no "assume and see" steps:
+// every function looks for a named pattern and returns only what that pattern proves.
+const KS=(()=>{
+const ALL=511,bit=d=>1<<(d-1),pop=m=>{let n=0;while(m){m&=m-1;n++}return n},
+ digs=m=>{const r=[];for(let d=1;d<10;d++)if(m&bit(d))r.push(d);return r},
+ PC=Array.from({length:512},(_,m)=>pop(m)),SUM=Array.from({length:512},(_,m)=>digs(m).reduce((a,b)=>a+b,0)),DG=Array.from({length:512},(_,m)=>digs(m));
+const R=c=>c/9|0,C=c=>c%9,B=c=>(R(c)/3|0)*3+(C(c)/3|0);
+const H=[];for(let i=0;i<9;i++)H.push([]);for(let i=0;i<18;i++)H.push([]);
+for(let c=0;c<81;c++){H[R(c)].push(c);H[9+C(c)].push(c);H[18+B(c)].push(c)}
+const SEE=Array.from({length:81},(_,a)=>Array.from({length:81},(_,b)=>a!==b&&(R(a)===R(b)||C(a)===C(b)||B(a)===B(b))));
+const PEER=SEE.map(r=>r.flatMap((v,i)=>v?[i]:[]));
+const COMBO={};for(let m=1;m<512;m++)(COMBO[PC[m]*50+SUM[m]]??=[]).push(m);
+const combos=(n,s)=>COMBO[n*50+s]||[];
+const nm=c=>`r${R(c)+1}c${C(c)+1}`,list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1),nms=a=>list(a.map(nm)),dl=m=>list(DG[m].map(String)),
+ set=m=>DG[m].join(''),hn=h=>h<9?`row ${h+1}`:h<18?`column ${h-8}`:`box ${h-17}`,cap=s=>s[0].toUpperCase()+s.slice(1);
+const REG=[];
+for(const [o,w] of [[0,'row'],[9,'column']])for(let n=1;n<5;n++)for(let i=0;i+n<=9;i++)REG.push({hs:Array.from({length:n},(_,k)=>o+i+k),name:n===1?`${w} ${i+1}`:`${w}s ${i+1}–${i+n}`});
+for(let m=1;m<512;m++){const b=DG[m].map(d=>d-1);if(b.length>4)continue;
+ const seen=[b[0]];for(const x of seen)for(const y of b)if(!seen.includes(y)&&Math.abs((x/3|0)-(y/3|0))+Math.abs(x%3-y%3)===1)seen.push(y);
+ if(seen.length<b.length)continue;if(b.length===3&&(new Set(b.map(x=>x/3|0)).size===1||new Set(b.map(x=>x%3)).size===1))continue;
+ if(b.length===4&&(new Set(b.map(x=>x/3|0)).size!==2||new Set(b.map(x=>x%3)).size!==2))continue;
+ REG.push({hs:b.map(x=>18+x),name:b.length===1?`box ${b[0]+1}`:`boxes ${list(b.map(x=>x+1+''))}`})}
+for(const r of REG){r.cells=r.hs.flatMap(h=>H[h]);r.has=new Set(r.cells)}
+
+function prepare(cages){ // cages: [{cells,sum}]
+ const of=Array(81);cages.forEach((g,i)=>g.cells.forEach(c=>of[c]=i));
+ const lin=[],seen=new Set();
+ for(const r of REG){
+  const ids=[...new Set(r.cells.map(c=>of[c]))];let base=45*r.hs.length;const cross=[];
+  for(const i of ids){const g=cages[i],inn=g.cells.filter(c=>r.has.has(c));if(inn.length===g.cells.length)base-=g.sum;else cross.push([i,inn,g.cells.filter(c=>!r.has.has(c))])}
+  if(!cross.length||cross.length>5)continue;
+  for(let m=0;m<1<<cross.length;m++){
+   let K=base,I=[],O=[];cross.forEach(([i,inn,out],k)=>{if(m>>k&1){O.push(...out);K-=cages[i].sum}else I.push(...inn)});
+   if(I.length+O.length>7)continue;
+   if(!I.length)K=-K;
+   const cells=[...I,...O],key=[...I].sort()+'|'+[...O].sort();if(seen.has(key))continue;seen.add(key);
+   lin.push({cells,cf:cells.map((_,k)=>I.length?(k<I.length?1:-1):1),K,r,I,O})}
+ }
+ const houses=H.map((hc,h)=>{const s=new Set(hc),parts=[];let rest=[...hc],sum=45;
+  cages.forEach(g=>{if(g.cells.every(c=>s.has(c))){parts.push({cells:g.cells,sum:g.sum});rest=rest.filter(c=>!g.cells.includes(c));sum-=g.sum}});
+  if(rest.length)parts.push({cells:rest,sum,rest:true});return{h,parts}}).filter(x=>x.parts.length>1);
+ const virt=houses.flatMap(x=>x.parts.filter(p=>p.rest&&p.cells.length<8&&p.cells.length>1).map(p=>({...p,h:x.h})));
+ return{cages,of,lin,houses,virt}
+}
+const fresh=()=>Array(81).fill(ALL);
+// which digits each cell can take when the group holds a combination; returns {sup,ok:[combos]}
+function arrange(cand,cells,sum){
+ const n=cells.length,sup=Array(n).fill(0),ok=[],all=[];let U=0;for(const c of cells)U|=cand[c];
+ const ord=cells.map((_,i)=>i).sort((a,b)=>PC[cand[cells[a]]]-PC[cand[cells[b]]]);
+ for(const m of combos(n,sum)){if(m&~U)continue;const s=Array(n).fill(0);
+  const go=(k,left)=>{if(k===n)return true;const i=ord[k];let any=false;for(const d of DG[cand[cells[i]]&left])if(go(k+1,left&~bit(d))){any=true;s[i]|=bit(d)}return any};
+  if(go(0,m)){ok.push(m);all.push(s);s.forEach((x,i)=>sup[i]|=x)}}
+ return{sup,ok,all}
+}
+const el=(cand,c,m,out)=>{m&=cand[c];if(m&&PC[cand[c]]>1)out.push([c,m])};
+const step=(t,w,elim,on,text,extra)=>({t,w,elim,on,text,...extra});
+const combs=(a,k)=>{const r=[],g=(i,s)=>{if(s.length===k){r.push(s);return}for(let j=i;j<a.length;j++)g(j+1,[...s,a[j]])};g(0,[]);return r};
+const IDX=[0,1,2,3,4].map(k=>combs([0,1,2,3,4,5,6,7,8],k));
+
+const T=[];const add=(f,...a)=>T.push((P,S)=>f(P,S,...a));
+// S:{cand,val,ver:[81],now,chk:Map}
+const stale=(S,key,cells)=>{const t=S.chk.get(key);S.chk.set(key,S.now);if(t===undefined)return true;for(const c of cells)if(S.ver[c]>t)return true;return false};
+
+add(function naked(P,S){for(let c=0;c<81;c++)if(!S.val[c]&&PC[S.cand[c]]===1){const d=DG[S.cand[c]][0];return step('Naked single',.2,[],[c],`${nm(c)} has only one candidate left: ${d}.`,{put:[c,d]})}});
+add(function hidden(P,S){for(let h=0;h<27;h++)for(let d=1;d<10;d++){let n=0,at;for(const c of H[h])if(S.cand[c]&bit(d)){n++;at=c}if(n===1&&!S.val[at])return step('Hidden single',.6,[],[at],`In ${hn(h)}, ${d} fits only in ${nm(at)}.`,{put:[at,d],region:H[h]})}});
+add(function combo(P,S){for(let i=0;i<P.cages.length;i++){const g=P.cages[i];if(!stale(S,'c'+i,g.cells))continue;let U=0;for(const c of g.cells)U|=S.cand[c];let ok=0,n=0;
+  for(const m of combos(g.cells.length,g.sum))if(!(m&~U)&&g.cells.every(c=>S.cand[c]&m)){ok|=m;n++}
+  const e=[];for(const c of g.cells)el(S.cand,c,~ok&ALL,e);
+  if(e.length)return step('Cage combinations',1,e,g.cells,`The ${g.sum} cage has ${g.cells.length} cells. ${n===1?'Its only possible set is '+set(ok):'Its possible sets use only '+dl(ok)}, so nothing else can go there.`)}});
+function linear(P,S,lo,hi){for(let q=0;q<P.lin.length;q++){const L=P.lin[q],nh=L.r.hs.length;
+  let u=0;for(const c of L.cells)if(PC[S.cand[c]]>1)u++;if(!u||u>3)continue;
+  const w=1.5+(nh-1)*1.1+(u-1)*1.4+(L.I.length&&L.O.length?1:0);if(w<lo||w>=hi)continue;
+  if(!stale(S,'l'+q,L.cells))continue;
+  const n=L.cells.length,cs=L.cells.map((c,i)=>i).sort((a,b)=>PC[S.cand[L.cells[a]]]-PC[S.cand[L.cells[b]]]),mn=Array(n+1).fill(0),mx=Array(n+1).fill(0);
+  for(let k=n-1;k>=0;k--){const ds=DG[S.cand[L.cells[cs[k]]]],f=L.cf[cs[k]],a=ds[0]*f,b=ds.at(-1)*f;mn[k]=mn[k+1]+Math.min(a,b);mx[k]=mx[k+1]+Math.max(a,b)}
+  const v=Array(n),sup=Array(n).fill(0);
+  const go=(k,left)=>{if(k===n)return left===0;if(left<mn[k]||left>mx[k])return false;const i=cs[k],c=L.cells[i];let any=false;
+   nx:for(const d of DG[S.cand[c]]){for(let j=0;j<k;j++)if(v[j]===d){const o=L.cells[cs[j]];if(SEE[c][o]||P.of[c]===P.of[o])continue nx}
+    v[k]=d;if(go(k+1,left-d*L.cf[i])){any=true;sup[i]|=bit(d)}}return any};
+  go(0,L.K);const e=[];L.cells.forEach((c,i)=>el(S.cand,c,~sup[i]&ALL,e));if(!e.length)continue;
+  const tot=45*nh,sg=a=>a.map(nm).join(' + ');
+  let t=`${cap(L.r.name)} total${nh===1&&L.r.hs.length===1?'s':''} ${tot}. Balancing that against the cage sums gives `;
+  t+=L.I.length&&L.O.length?(L.K>=0?`${sg(L.I)} = ${sg(L.O)}${L.K?' + '+L.K:''}`:`${sg(L.O)} = ${sg(L.I)} + ${-L.K}`):`${sg(L.cells)} = ${L.K}`;
+  t+=L.cells.length===1?'.':`. The highlighted candidates cannot take part in that equation.`;
+  return step(L.I.length&&L.O.length?'Innies against outies':L.I.length?'Innies (rule of 45)':'Outies (rule of 45)',w,e,L.cells,t,{region:L.r.cells})}}
+add(linear,0,3.2);
+add(function locked(P,S){for(let h=0;h<27;h++)for(let d=1;d<10;d++){const cs=H[h].filter(c=>S.cand[c]&bit(d));if(cs.length<2||cs.length>3)continue;
+  for(const g of h<18?[18+B(cs[0])]:[R(cs[0]),9+C(cs[0])]){const s=H[g];if(!cs.every(c=>s.includes(c)))continue;const e=[];for(const c of s)if(!cs.includes(c))el(S.cand,c,bit(d),e);
+   if(e.length)return step('Locked candidates',2,e,cs,`In ${hn(h)}, every ${d} lies inside ${hn(g)}. That is where ${hn(g)} gets its ${d}, so the rest of ${hn(g)} loses it.`,{region:H[h]})}}});
+function nakedSet(P,S,k){for(let h=0;h<27;h++){const cs=H[h].filter(c=>PC[S.cand[c]]>1&&PC[S.cand[c]]<=k);if(cs.length<k)continue;for(const x of combs(cs,k)){let m=0;for(const c of x)m|=S.cand[c];if(PC[m]!==k)continue;const e=[];for(const c of H[h])if(!x.includes(c))el(S.cand,c,m,e);
+  if(e.length)return step('Naked '+['pair','triple','quad'][k-2],[2,3.6,6][k-2],e,x,`${nms(x)} hold only ${dl(m)} between them, so they use those digits up in ${hn(h)}.`,{region:H[h]})}}}
+function hiddenSet(P,S,k){for(let h=0;h<27;h++){const pos=[];for(let d=1;d<10;d++){let m=0;H[h].forEach((c,i)=>{if(S.cand[c]&bit(d))m|=1<<i});if(PC[m]>1&&PC[m]<=k)pos.push([d,m])}if(pos.length<k)continue;
+  for(const x of combs(pos,k)){let m=0,ds=0;for(const [d,p] of x){m|=p;ds|=bit(d)}if(PC[m]!==k)continue;const cs=H[h].filter((_,i)=>m>>i&1),e=[];for(const c of cs)el(S.cand,c,~ds&ALL,e);
+   if(e.length)return step('Hidden '+['pair','triple','quad'][k-2],[3,5,7.5][k-2],e,cs,`In ${hn(h)}, ${dl(ds)} fit only in ${nms(cs)}. Those cells can hold nothing else.`,{region:H[h]})}}}
+add(nakedSet,2);add(hiddenSet,2);
+add(function must(P,S){for(const [k,a] of [['m',P.cages],['v',P.virt]])for(let i=0;i<a.length;i++){const g=a[i];if(g.cells.length>6)continue;const {ok}=arrange(S.cand,g.cells,g.sum);let m=ALL;for(const x of ok)m&=x;
+  for(const d of DG[m&ALL]){const cs=g.cells.filter(c=>S.cand[c]&bit(d));if(!ok.length||cs.length<2)continue;const e=[];for(let c=0;c<81;c++)if(!g.cells.includes(c)&&S.cand[c]&bit(d)&&cs.every(o=>SEE[c][o]))el(S.cand,c,bit(d),e);
+   if(e.length)return step('Compulsory cage digit',k==='m'?3:4.2,e,cs,`${k==='m'?`The ${g.sum} cage`:`In ${hn(g.h)}, the cells outside its complete cages (${nms(g.cells)}) total ${g.sum}. That group`} contains a ${d} in every possible set, and it must sit in ${cs.length===2?nm(cs[0])+' or '+nm(cs[1]):'one of '+nms(cs)}. Any cell that sees all of those cannot be ${d}.`,{region:g.cells})}}});
+add(function perm(P,S){for(let i=0;i<P.cages.length;i++){const g=P.cages[i];if(!stale(S,'p'+i,g.cells))continue;const {sup,ok}=arrange(S.cand,g.cells,g.sum),e=[];g.cells.forEach((c,k)=>el(S.cand,c,~sup[k]&ALL,e));
+  if(ok.length<9&&e.length)return step('Cage arrangement',3.4,e,g.cells,`The ${g.sum} cage is down to ${ok.length===1?'the set '+set(ok[0]):'the sets '+list(ok.map(set))}. Fitting ${ok.length===1?'it':'each'} into the cells' remaining candidates never puts the struck digits there.`)}});
+add(linear,3.2,4.8);
+add(nakedSet,3);
+add(function vperm(P,S){for(let i=0;i<P.virt.length;i++){const g=P.virt[i];if(g.cells.length>6||!stale(S,'w'+i,g.cells))continue;const {sup,ok}=arrange(S.cand,g.cells,g.sum),e=[];g.cells.forEach((c,k)=>el(S.cand,c,~sup[k]&ALL,e));
+  if(ok.length<9&&e.length)return step('Hidden cage',4.6,e,g.cells,`${cap(hn(g.h))} totals 45, so the cells outside its complete cages form a hidden ${g.sum} cage. ${ok.length===1?'Its only possible set is '+set(ok[0])+', which never puts':'Its possible sets are '+list(ok.map(set))+', and none puts'} the struck digits there.`,{region:H[g.h]})}});
+add(hiddenSet,3);
+add(linear,4.8,6.2);
+function fish(P,S,k){for(const o of [0,9])for(let d=1;d<10;d++){const b=bit(d),L=[];for(let i=0;i<9;i++){let m=0;H[o+i].forEach((c,j)=>{if(S.cand[c]&b)m|=1<<j});if(PC[m]>1&&PC[m]<=k)L.push([i,m])}if(L.length<k)continue;
+  for(const x of combs(L,k)){let m=0;for(const l of x)m|=l[1];if(PC[m]!==k)continue;const e=[],on=[],ls=x.map(l=>l[0]);for(let j=0;j<9;j++)if(m>>j&1)for(const c of H[9-o+j]){const i=o?C(c):R(c);if(ls.includes(i)){if(S.cand[c]&b)on.push(c)}else el(S.cand,c,b,e)}
+   if(e.length){const cv=DG[m].map(String),w=o?['columns','rows']:['rows','columns'];return step(['X-wing','Swordfish','Jellyfish'][k-2],[5.5,8.5,12][k-2],e,on,`In ${w[0]} ${list(ls.map(i=>i+1+''))}, ${d} is confined to ${w[1]} ${list(cv)}. Those ${k} ${w[0]} use up the ${d} in each of those ${w[1]}, so it goes from the rest of them.`)}}}}
+add(fish,2);
+add(function part(P,S){for(let q=0;q<P.houses.length;q++){const {h,parts}=P.houses[q];if(!stale(S,'h'+q,H[h]))continue;
+  const A=parts.map(p=>arrange(S.cand,p.cells,p.sum));if(A.some(a=>!a.ok.length||a.ok.length>40))continue;
+  const used=A.map(()=>new Set),ways=[],v=[];
+  const go=(k,left)=>{if(k===parts.length){ways.push([...v]);v.forEach((i,j)=>used[j].add(i));return}A[k].ok.forEach((m,i)=>{if(!(m&~left)){v[k]=i;go(k+1,left&~m)}})};go(0,ALL);
+  if(!ways.length||ways.length>8)continue;const e=[];parts.forEach((p,k)=>p.cells.forEach((c,j)=>{let s=0;for(const i of used[k])s|=A[k].all[i][j];el(S.cand,c,~s&ALL,e)}));
+  if(e.length){const show=w=>w.map((i,k)=>set(A[k].ok[i])).join(' / ');return step('House partition',7,e,H[h],`${cap(hn(h))} breaks into ${list(parts.map(p=>p.rest?`leftover cells totalling ${p.sum}`:`the ${p.sum} cage`))}. Their sets cannot share a digit, which leaves ${ways.length===1?'one split':ways.length+' splits'}: ${ways.slice(0,8).map(show).join('; ')}. None of them puts a struck digit in its cell.`)}}});
+add(nakedSet,4);add(hiddenSet,4);
+add(function wing(P,S){const bi=[];for(let c=0;c<81;c++)if(PC[S.cand[c]]===2)bi.push(c);
+  for(const z of [2,3])for(let p=0;p<81;p++)if(PC[S.cand[p]]===z){const cp=S.cand[p],w=bi.filter(c=>SEE[p][c]&&(z===2?PC[S.cand[c]&cp]===1:!(S.cand[c]&~cp)));
+   for(const [a,b] of combs(w,2)){const ca=S.cand[a],cb=S.cand[b];if((ca|cb|cp)!==(ca|cb)||PC[ca|cb]!==3||PC[ca&cb]!==1)continue;const x=ca&cb;if(z===2&&x&cp)continue;
+    const e=[];for(let c=0;c<81;c++)if(c!==p&&c!==a&&c!==b&&SEE[c][a]&&SEE[c][b]&&(z===2||SEE[c][p]))el(S.cand,c,x,e);
+    if(e.length)return step(z===2?'XY-wing':'XYZ-wing',z===2?7.5:8,e,[p,a,b],`${nm(p)} holds ${set(cp)}, with ${nm(a)} (${set(ca)}) and ${nm(b)} (${set(cb)}) as wings. Whatever ${nm(p)} is, one of the three is ${dl(x)}, so no cell that sees ${z===2?'both wings':'all three'} can be.`)}}});
+add(fish,3);
+add(linear,6.2,12);
+add(fish,4);
+
+const mk=(cand,val)=>({cand:[...cand],val:[...val],ver:Array(81).fill(0),now:0,chk:new Map});
+const next=(P,S)=>{for(const f of T){const s=f(P,S);if(s)return s}return null};
+function apply(S,s){S.now++;
+ if(s.put){const [c,d]=s.put;S.val[c]=d;if(S.cand[c]!==bit(d)){S.cand[c]=bit(d);S.ver[c]=S.now}for(const p of PEER[c])if(S.cand[p]&bit(d)){S.cand[p]&=~bit(d);S.ver[p]=S.now}}
+ for(const [c,m] of s.elim){S.cand[c]&=~m;S.ver[c]=S.now}}
+function solve(P,keep){const S=mk(fresh(),Array(81).fill(0)),steps=[],cnt={};let left=81,score=0,first=0,n=0,hard=0;
+ while(left){const s=next(P,S);if(!s)return{ok:false,left,S};n++;
+  if(s.put){left--;if(!first)first=n}if(s.w>=4){score+=s.w;hard++}cnt[s.t]=(cnt[s.t]||0)+1;if(keep)steps.push(s);apply(S,s);if(S.cand.some(m=>!m))return{ok:false,bad:true,left,S}}
+ return{ok:true,score,first,hard,n,cnt,steps,val:S.val}}
+return{ALL,bit,PC,DG,H,R,C,B,SEE,PEER,combos,nm,prepare,fresh,mk,next,apply,solve}
+})();
+if(typeof module!=='undefined')module.exports=KS;
+
+</script>
+<script>
+{
+// One line per puzzle: g solution, m cage letter per cell, f deductions before the first digit, h hard deductions, c counts per technique
+const PZ=[
+{"g":"214956783368174592975832614659417238437285961821693457142568379796321845583749126","m":"AABBBCDEEFGBHHCDEIFGJJJDDEIKLLMJNNNIKKKMOPPQQRSKTOUVWWRSKTOUVXWRSSSOYYXXZZZZOaaaX","f":56,"h":43,"c":{"Cage combinations":42,"Innies (rule of 45)":13,"Naked pair":6,"Locked candidates":23,"Cage arrangement":20,"Outies (rule of 45)":14,"Innies against outies":4,"House partition":12,"Hidden cage":8,"Compulsory cage digit":9,"Naked single":57,"Hidden single":24,"Hidden pair":1}},
+{"g":"287613954935428671461957283894172365672534819153896427529381746716249538348765192","m":"AABBCCDEEFFBBBBDGEHHIIJDDGGKKIJJJLLLMNNNOOLPPMMMMQQLQPRSSTTQQQPRRSUVVWWPXXXUYYWZZ","f":15,"h":44,"c":{"Cage combinations":26,"Innies (rule of 45)":9,"Hidden single":19,"Naked single":62,"Outies (rule of 45)":7,"Naked pair":1,"Locked candidates":17,"Cage arrangement":30,"Compulsory cage digit":9,"Innies against outies":10,"House partition":16,"Hidden cage":2,"Hidden pair":1,"XYZ-wing":1}},
+{"g":"423185769657249381918367425769514832381926547245738916174852693536491278892673154","m":"AAAABBCDEFFBBBBCDEFFGGHHIIIJJGGHKKLMJNGOOOOLMPNNQQQRRRPSSSSQTTTPPUVWWTXYZZUVVVXXY","f":52,"h":47,"c":{"Cage combinations":29,"Locked candidates":27,"Naked pair":7,"Compulsory cage digit":15,"Cage arrangement":23,"Innies (rule of 45)":9,"Outies (rule of 45)":4,"Hidden cage":10,"Innies against outies":8,"Naked single":72,"House partition":11,"Hidden single":9,"Hidden pair":2}},
+{"g":"568931742291647835347852619139286457652794183874315926716528394423169578985473261","m":"AAABBCCDDEEBBFFFDGEHHIIIIIGEHHHJKLLGMNOPJKLLGMNOPJKKKQRRPPPQQQQRRSSTUUVVRSSSTWWWW","f":54,"h":43,"c":{"Cage combinations":30,"Compulsory cage digit":12,"Naked pair":2,"Locked candidates":16,"Cage arrangement":13,"Outies (rule of 45)":9,"Hidden cage":7,"Innies against outies":15,"Innies (rule of 45)":3,"House partition":9,"Hidden pair":3,"Naked single":64,"Hidden single":17}},
+{"g":"189425376674913852325678419216357984458296137793184265847532691932761548561849723","m":"AAABBCDEEFFGGGCDEEHHGGICCCEJJIIIKCLLJMMINKOOPJJQQNRSPPJQQTURSVPWWQTUUUVXWWYYYZZZX","f":87,"h":40,"c":{"Cage combinations":39,"Innies (rule of 45)":7,"Naked pair":3,"Locked candidates":8,"Compulsory cage digit":2,"Cage arrangement":9,"Outies (rule of 45)":3,"Hidden cage":4,"Innies against outies":16,"Naked triple":1,"House partition":13,"Hidden single":28,"Naked single":53}},
+{"g":"491683275265147893783592164348751926129436587657928431516879342972314658834265719","m":"AAABBCDDEFGGGCCCEEFGHHHIJJEKKLHIIJJMLLLNOOOMMPPNNQQQRMSSTTQUURMVVVVQWWXXYYVZZZWXX","f":14,"h":47,"c":{"Cage combinations":29,"Innies (rule of 45)":15,"Naked single":66,"Outies (rule of 45)":12,"Compulsory cage digit":2,"Locked candidates":19,"Cage arrangement":20,"Innies against outies":14,"House partition":17,"Hidden single":15,"Hidden cage":4,"Naked pair":3}},
+{"g":"371286945854379216962154738186497352735812469249635187697541823428963571513728694","m":"ABBBCDEEEABBCCDDDEFBGCCHHIJFFGGKLLIJMMMMKLNOJPMQRRRNOOPPQSSTTTUPVVWXYYYUPVWWXXZZU","f":18,"h":48,"c":{"Cage combinations":38,"Outies (rule of 45)":3,"Naked single":64,"Locked candidates":18,"Naked pair":6,"Compulsory cage digit":8,"Cage arrangement":27,"Innies against outies":22,"Hidden cage":4,"Hidden triple":3,"Innies (rule of 45)":7,"House partition":9,"Hidden single":17}},
+{"g":"286519734173684295594732861341978526659421387827365149935847612762193458418256973","m":"AAABCCCCDAEABFFGHDIEEJKKGHLIMMJNOOHLPPMNNNOLLPQQQQRRRRPSSSTRRUVWWWTTXXUVWWYYZZZUV","f":14,"h":51,"c":{"Cage combinations":36,"Innies (rule of 45)":13,"Naked single":57,"Locked candidates":10,"Naked pair":4,"Cage arrangement":18,"Innies against outies":12,"Outies (rule of 45)":6,"Compulsory cage digit":11,"Naked triple":1,"House partition":18,"Hidden cage":5,"Hidden single":24}},
+{"g":"246518739158397462739642851913726548684153927572984613825439176361875294497261385","m":"AABBCDEFFGHHHCDEIIGGGJJJJIKLLLLLLJMKNNOOMMMMPQQOOORRPPSQTTRRRUUSVVTWXXYYZZVTWWaaY","f":57,"h":46,"c":{"Cage combinations":41,"Outies (rule of 45)":15,"Innies (rule of 45)":22,"Naked pair":4,"Locked candidates":12,"Cage arrangement":30,"Innies against outies":5,"Naked single":61,"Compulsory cage digit":1,"House partition":16,"Hidden single":20,"Hidden pair":1}},
+{"g":"948126573375984612612735489153479268267813945894652137439268751786591324521347896","m":"AABBCCCDEAFFFGGHDEIJJJKHHLEIJJKKKLLMINNOKMMMMNNOOPQQRSTTOPPURRSVVWUUUXYSZZWWaaXYS","f":107,"h":45,"c":{"Cage combinations":35,"Innies (rule of 45)":8,"Outies (rule of 45)":10,"Naked pair":3,"Compulsory cage digit":9,"Cage arrangement":26,"Innies against outies":16,"Hidden cage":7,"Locked candidates":14,"House partition":12,"Hidden single":19,"Naked single":62}},
+{"g":"342769158658314297719852643274591386891637425563248719435186972926475831187923564","m":"AAAABCCDEFAGGBHCDEFAIJJHKKELIIIJKKKMLNNOOKPPMLQRRSTTPPUQRRSTVVVUQWXSSYZZaaWXSSYbb","f":84,"h":42,"c":{"Cage combinations":47,"Innies (rule of 45)":5,"Locked candidates":11,"Naked pair":5,"Compulsory cage digit":4,"Cage arrangement":15,"Innies against outies":13,"Hidden cage":8,"House partition":15,"Hidden triple":1,"Hidden single":27,"Naked single":54,"Hidden pair":1}},
+{"g":"567932184342861579819475263125783946976254831438196752781349625694527318253618497","m":"AAABBBCCDAAEEFGGCDHEEEFIIJJHKKKLIJJMHNOOLPPQMHNRRRRPQMHSSTTUUUMVVSTTUWXXVYYTZZWXX","f":14,"h":53,"c":{"Cage combinations":45,"Innies (rule of 45)":14,"Naked single":64,"Innies against outies":14,"Naked pair":4,"Locked candidates":20,"Compulsory cage digit":7,"Cage arrangement":17,"Hidden cage":10,"Outies (rule of 45)":4,"House partition":11,"Hidden single":17,"Hidden pair":2,"Hidden triple":1}},
+{"g":"643257981725891463198346572476128359519734628832569714981673245357482196264915837","m":"AABBCCCDDAEFFFCGDHEEIIJJGGHEKLLJMMNNKKOPQRRRNKOOPQSTTUVVOOSSSSUWWWXXYYYUWZZaabbbU","f":16,"h":49,"c":{"Cage combinations":33,"Innies (rule of 45)":10,"Naked single":71,"Locked candidates":11,"Naked pair":1,"Compulsory cage digit":5,"Cage arrangement":21,"Innies against outies":22,"Outies (rule of 45)":8,"House partition":16,"Naked triple":1,"Hidden cage":2,"XYZ-wing":1,"Hidden single":10}},
+{"g":"295367418143582796687419253459826137871934625362751849728193564536248971914675382","m":"AABBBCCCDAAAEEEFDDGAHHHFFFIGJJJKKLLIMMMMKNNIIMMOOOOPQQRRRSOTPQUVVVSTTTWUVXXSTYYWW","f":44,"h":50,"c":{"Cage combinations":35,"Naked pair":2,"Locked candidates":19,"Compulsory cage digit":14,"Cage arrangement":20,"Innies (rule of 45)":13,"Hidden cage":8,"Innies against outies":11,"Outies (rule of 45)":6,"Naked single":67,"House partition":11,"Hidden single":14}},
+{"g":"832169475714385926965274138493752861176948352528613794249836517357421689681597243","m":"AABBBBCDEFFFFGGCDEHHHIIGGGJHKKLLLMMJNKOOOOOPJNNNNQQQPPRSSTTUUUVRSWWXYYVVWWWWXZZVV","f":101,"h":50,"c":{"Cage combinations":44,"Outies (rule of 45)":11,"Compulsory cage digit":5,"Cage arrangement":31,"Innies (rule of 45)":15,"Hidden cage":5,"Innies against outies":17,"Locked candidates":10,"House partition":10,"Naked pair":2,"Hidden single":19,"Naked single":62}},
+{"g":"429751836631428579875963142264195387593687421718234965157342698942816753386579214","m":"AAAABBBCDEEFGHHCCDIEFGGJJJDIKFLLJMDDIKNNOPMQQRSTTOPPUURSTVVPPWURXXYYZZWURaaaaaaUU","f":46,"h":45,"c":{"Cage combinations":36,"Innies (rule of 45)":11,"Naked pair":6,"Locked candidates":19,"Compulsory cage digit":14,"Cage arrangement":28,"Hidden cage":5,"Innies against outies":14,"House partition":17,"Naked single":65,"Hidden single":16,"Outies (rule of 45)":3,"Hidden pair":2,"XY-wing":1}},
+{"g":"856342179294751683317869425982675341163284597745913862578126934631497258429538716","m":"AABBBCDDEFFGCCCHDEIIGGJHHKKLLLLJMKKNOOPPMMNNNQQPPRRRRRQSTTTTUUUQSVVWTWXYSSZZWWWXY","f":114,"h":52,"c":{"Cage combinations":32,"Innies (rule of 45)":14,"Naked pair":4,"Locked candidates":10,"Compulsory cage digit":12,"Cage arrangement":18,"Innies against outies":9,"Outies (rule of 45)":8,"Hidden cage":7,"House partition":9,"Hidden pair":1,"Hidden single":22,"Naked single":59}},
+{"g":"294768531831459726756132849362987415948615273517324968175296384483571692629843157","m":"ABCCCCCCDABEEEFFDDGHHHEFIDJGGKKLMINJGKKKLMMNOGGPQRSSTOUUPQRRTTOVUWRRRXXOVUWWYYYOO","f":32,"h":50,"c":{"Cage combinations":44,"Outies (rule of 45)":5,"Compulsory cage digit":10,"Cage arrangement":30,"Innies (rule of 45)":12,"Innies against outies":20,"Hidden single":23,"Naked single":58,"Naked pair":4,"Locked candidates":20,"Hidden cage":4,"House partition":11,"Hidden pair":1}},
+{"g":"145826397972341658386597421628475913594138762713962845231684579867259134459713286","m":"AABBCCCDDAAEFFCGGHIJEKKHHHHIJLLKMNNHIOPMMMNQQROPPPSSTURVVVVWWTUXXYYYWWZZaaaabbccc","f":65,"h":45,"c":{"Cage combinations":40,"Innies (rule of 45)":13,"Outies (rule of 45)":9,"Naked pair":5,"Locked candidates":20,"Compulsory cage digit":2,"Cage arrangement":28,"Hidden cage":7,"Hidden pair":2,"Naked single":72,"Innies against outies":8,"House partition":18,"Hidden single":9}},
+{"g":"986473521214596738573812694659381472127964853438725916862157349395248167741639285","m":"AAABBCDDDAEFFFCDGDHEFIIJGGKHLLIMJJJKHNNNMOPKKQQRRSOPPKTTRSSUPVVTWXXXUUYVWWXZZZZYV","f":13,"h":52,"c":{"Cage combinations":32,"Innies (rule of 45)":8,"Naked single":54,"Locked candidates":10,"Compulsory cage digit":10,"Cage arrangement":28,"Outies (rule of 45)":2,"Innies against outies":22,"House partition":15,"Naked quad":1,"Hidden cage":1,"Hidden single":27,"Hidden triple":1}},
+{"g":"762358941514279836839146725425893167691527483378614259187435692256981374943762518","m":"ABBCDDDEFAAGCCCHEFAGGIIJHHKLGGGIJKKKLMMMNNOOOLLPPNNOQQRRRRSTTUURVWWSXXXYRVZZaaaaY","f":18,"h":54,"c":{"Cage combinations":42,"Outies (rule of 45)":16,"Naked single":68,"Innies (rule of 45)":7,"Cage arrangement":30,"Locked candidates":24,"Hidden cage":5,"Hidden triple":1,"Innies against outies":4,"House partition":21,"Compulsory cage digit":6,"Naked pair":3,"Hidden single":13,"Swordfish":1}},
+{"g":"578691243194732865236854791362175984947368152815249637653917428481526379729483516","m":"ABBCCDDEEAAFFGGDHHAAFFIJJKKLLMMINOKKPPPQQNORKPSTTTTTRUPSVVWTXXUYZaWWWXXUYZaaaaabb","f":99,"h":46,"c":{"Cage combinations":40,"Innies (rule of 45)":9,"Outies (rule of 45)":7,"Naked pair":2,"Locked candidates":18,"Compulsory cage digit":10,"Cage arrangement":29,"Innies against outies":11,"House partition":18,"Naked single":62,"Hidden cage":2,"Hidden single":19}},
+{"g":"271495683845763912396812574584137269937246851612958347753621498169384725428579136","m":"ABBBBBCDEAFGHHCCDEIFGJJKKLEIIMMJJLLLNNMOOPPQQRRROSSPPTUURVVTTTTUWWXXYZZTaaaaXYYbb","f":38,"h":52,"c":{"Cage combinations":41,"Compulsory cage digit":9,"Cage arrangement":24,"Innies against outies":23,"Innies (rule of 45)":7,"Outies (rule of 45)":6,"Locked candidates":11,"Hidden cage":3,"Naked single":58,"House partition":15,"Naked pair":1,"Hidden pair":1,"Hidden single":23}},
+{"g":"928743615647851932315962847174629358259138764836574291592486173763215489481397526","m":"AABCCCCDEFFBGGHHDEIIIIIJJJEKLLLMMMJEKNNLOOJJEPQQQQOORRPSSTUVVWRSSTTUXXWYSTTZZYYYY","f":69,"h":51,"c":{"Cage combinations":35,"Outies (rule of 45)":9,"Locked candidates":25,"Naked pair":4,"Cage arrangement":28,"Innies (rule of 45)":9,"Compulsory cage digit":11,"Hidden cage":6,"Innies against outies":7,"House partition":17,"Naked single":63,"Hidden pair":1,"Hidden single":18}},
+{"g":"326981475871456392594237861649815237152374689783692514967528143435169728218743956","m":"ABBCDDEEEABFCGHHIJKLFGGGGIJKLMMGNNOJPLQQRSSOJPPPPRRTTUPVVVWWXXUYZZZWWabbYYYZaaacc","f":53,"h":52,"c":{"Cage combinations":36,"Innies (rule of 45)":10,"Naked pair":2,"Locked candidates":12,"Compulsory cage digit":7,"Cage arrangement":32,"Outies (rule of 45)":11,"Hidden cage":6,"Innies against outies":6,"Naked single":69,"House partition":18,"Hidden pair":1,"Hidden single":12}},
+{"g":"512897346967134258834625719429718635786359124351246987148962573295473861673581492","m":"ABCCCDDDDABEEEFFDDGBHHIJKKKGBHHIJJLLMNNNOOOPLMMQQRRSPTMMQUUUSVTMWWXYYYVTWWXXXZZaa","f":59,"h":55,"c":{"Cage combinations":39,"Outies (rule of 45)":16,"Naked pair":4,"Compulsory cage digit":15,"Cage arrangement":21,"Hidden cage":11,"Innies (rule of 45)":6,"Locked candidates":12,"Innies against outies":8,"Naked single":58,"House partition":11,"Hidden pair":1,"Hidden single":23}},
+{"g":"469571328827943516513286794956824137341765982278139465194658273785312649632497851","m":"ABCCCCDDEABFFGCHHEIIIIGGHJJIKILLMMMMKKKKLNOMPQQKRSNOOPQQRRSSTTPUUVWWSSXPYYVWWZZXX","f":45,"h":51,"c":{"Cage combinations":36,"Naked pair":5,"Locked candidates":15,"Cage arrangement":21,"Innies (rule of 45)":11,"Hidden cage":6,"Innies against outies":21,"Outies (rule of 45)":3,"House partition":7,"Compulsory cage digit":8,"Hidden single":22,"Naked single":59}},
+{"g":"138759462942836517567142398381697254654213879279485631493578126716324985825961743","m":"AABBCCCCDAEFFGGHIDAEEJJGHIDKKKJJLHMMNOOLLLPPMNNOQRLLPSTNQQRUUVSTWWWXYUVVTZZZXYYaa","f":14,"h":56,"c":{"Cage combinations":28,"Innies (rule of 45)":10,"Outies (rule of 45)":9,"Naked single":53,"Compulsory cage digit":17,"Cage arrangement":25,"Innies against outies":21,"Locked candidates":8,"Hidden cage":8,"House partition":9,"Naked pair":2,"Hidden single":28}},
+{"g":"592186437683274591147593682725438916318962745469715823854621379931857264276349158","m":"AABBCCCDEAFFGGHHDEIFJJJKKKKIFFJLMMNOPPLLLLNNOPQQLRRRSSTUVVWXXXSTUWWWWYYSZZaaWbbbS","f":106,"h":50,"c":{"Cage combinations":33,"Innies (rule of 45)":16,"Naked pair":3,"Locked candidates":7,"Compulsory cage digit":4,"Cage arrangement":16,"Outies (rule of 45)":11,"Hidden cage":4,"Innies against outies":7,"House partition":16,"Hidden single":23,"Naked single":58}},
+{"g":"639458712857321964214697583728516349195834627463972158376285491581749236942163875","m":"AABCCCDDDEBBFFFGGDEHBFFGGIJEHHFKLLIJEEMMKNNNOPPQQKRRNOPSSQTRUUOPVWWTXYZZPVaaaXYYZ","f":18,"h":54,"c":{"Cage combinations":39,"Innies (rule of 45)":11,"Naked single":56,"Locked candidates":11,"Compulsory cage digit":7,"Cage arrangement":30,"Innies against outies":13,"Outies (rule of 45)":11,"Hidden cage":6,"House partition":18,"Hidden single":25,"Naked pair":1,"Hidden pair":1}},
+{"g":"657923814241586973938741652786392541529814736314657298872139465195468327463275189","m":"ABBCDEEFGAHHCDIIFGJJJCDIKKKJLLLLMMMNJLOOLPQQNRRSOOPTUURSSSTTTVUWXYYYTVVZWXYaaaVVZ","f":39,"h":51,"c":{"Cage combinations":40,"Outies (rule of 45)":8,"Innies (rule of 45)":5,"Naked pair":2,"Locked candidates":14,"Compulsory cage digit":8,"Cage arrangement":20,"Naked single":54,"Innies against outies":19,"Hidden single":27,"Hidden cage":6,"House partition":17,"Hidden pair":1,"Hidden triple":1}},
+{"g":"986723154742195836531648279398514762267389541154276983815462397679831425423957618","m":"ABBBCCDEEAAAFCDDGHIIIFJJJGHKKIFLMMNNKIILLOPPNQQLLROPPSTTUVRRPWSXTUVYZZWSXXVVYaabb","f":16,"h":58,"c":{"Cage combinations":40,"Innies (rule of 45)":10,"Naked single":55,"Compulsory cage digit":7,"Cage arrangement":19,"Innies against outies":28,"Outies (rule of 45)":4,"Locked candidates":10,"Hidden cage":4,"House partition":12,"Hidden triple":1,"Hidden single":26}},
+{"g":"813529647274683951695714382582196473149837265736245819961378524457962138328451796","m":"ABBBBCCCCABBDEFFGGAHDDEIIJKHHDIIILJKMMMILLLLNOOOPPLQNNRROSSSQNTUUUUSSTTTVVVVWWWTT","f":55,"h":53,"c":{"Cage combinations":23,"Innies (rule of 45)":6,"Compulsory cage digit":21,"Innies against outies":21,"Hidden cage":5,"Cage arrangement":18,"House partition":14,"Locked candidates":17,"Hidden single":17,"Naked pair":2,"Naked single":64,"Hidden pair":1}},
+{"g":"275346891491582367836197245743615928562938714918724653654273189187469532329851476","m":"ABCCDDDEEABBFGDHHHIBIFGJJJJIIIFKLMMNOOOFKLPPNQRRRKLLSNQTTUUVVSWXXXYUZZWWXYYYYYZZW","f":103,"h":54,"c":{"Cage combinations":29,"Innies (rule of 45)":14,"Naked pair":5,"Locked candidates":15,"Compulsory cage digit":14,"Cage arrangement":18,"Innies against outies":10,"Outies (rule of 45)":10,"Hidden cage":5,"House partition":18,"Hidden single":24,"Naked single":57,"Hidden pair":1}},
+{"g":"567382491812649753349571628678915234934827516251436879785163942126794385493258167","m":"ABBBCCDEEAFFGGGDEEAHFIIJJKKAHLIIMJJKNNLMMMOOPQQQRRSOOPQQTUUSOVWXYTTTZZVWXYaaaZZVV","f":55,"h":53,"c":{"Cage combinations":33,"Compulsory cage digit":6,"Cage arrangement":20,"Innies against outies":11,"Outies (rule of 45)":13,"Innies (rule of 45)":12,"House partition":15,"Hidden cage":6,"Locked candidates":7,"Hidden single":10,"Naked single":71,"Naked pair":2,"Hidden triple":1}},
+{"g":"495618327187432659263597481539146872642789135718325946356871294974263518821954763","m":"AAAAABBCDEEEFAGGCDFFFFFHHIDJJKKKHLIDJMMMNNLOOJPPQQQRSOTPUVVRRSOTUUWVRROOXXWWYYYYY","f":13,"h":60,"c":{"Cage combinations":40,"Innies (rule of 45)":19,"Outies (rule of 45)":7,"Naked single":67,"Naked pair":3,"Locked candidates":20,"Cage arrangement":22,"Hidden cage":6,"Innies against outies":24,"Compulsory cage digit":8,"House partition":11,"Naked quad":1,"Hidden single":14,"Hidden pair":1}},
+{"g":"467182953293465781581793462746851329128937645359624178872316594615249837934578216","m":"ABCDEFFGGABCDEHFGIJKKDLHMNIJKODLHMNIPPOOLQRRSTTTUUQSSSTVVUWQXXSYYVWWWWZaYbbbbZZZa","f":106,"h":50,"c":{"Cage combinations":29,"Outies (rule of 45)":12,"Naked pair":1,"Locked candidates":14,"Cage arrangement":14,"Innies (rule of 45)":5,"Compulsory cage digit":3,"Hidden cage":2,"Innies against outies":12,"House partition":23,"Naked single":66,"Hidden single":15}},
+{"g":"192674385583192476746583921971356842825417693634928517219865734357249168468731259","m":"ABCCCDEFFABGGGDEEEHGGIIJJKEHGHLLMMKNHHHOMMPNNQRROSSPPTQURRSSVTTUUWWXYVVVZZZZXYYaa","f":69,"h":52,"c":{"Cage combinations":35,"Outies (rule of 45)":11,"Innies (rule of 45)":11,"Naked pair":5,"Locked candidates":12,"Compulsory cage digit":7,"Cage arrangement":18,"Innies against outies":15,"Hidden cage":4,"House partition":13,"XYZ-wing":1,"Hidden single":20,"Naked single":61,"Naked triple":1,"Hidden pair":1}},
+{"g":"346925178127638594598741263234176859861594732975283641452869317719352486683417925","m":"AAABCCDDEFFABGHHHEIFFJGKKHLIIFJGGGMLNNOJPPPMMNNOOQQRRSNTTOUVVVSWTTUUXYZZWaaaaXYZZ","f":126,"h":54,"c":{"Cage combinations":32,"Outies (rule of 45)":12,"Naked pair":2,"Compulsory cage digit":12,"Cage arrangement":17,"Innies against outies":7,"Innies (rule of 45)":9,"Hidden cage":9,"House partition":24,"Locked candidates":15,"Naked triple":1,"Hidden pair":3,"Hidden triple":1,"Naked single":57,"Hidden single":24}},
+{"g":"271643598834519276965728143613972485482156739759384621126897354597431862348265917","m":"AABBCDDEEAFFBCDGHHAIIIIJGHKLLLMJJJHKNLMMMOOPPNQRMSSTUPNQRMVVTUUWQQQVXYYZWaaaaXYYZ","f":71,"h":52,"c":{"Cage combinations":36,"Outies (rule of 45)":4,"Naked pair":7,"Locked candidates":24,"Cage arrangement":31,"Compulsory cage digit":12,"Innies against outies":16,"Innies (rule of 45)":10,"Hidden cage":4,"House partition":20,"Naked single":61,"Hidden single":20,"Hidden pair":1}},
+{"g":"432517698185926743769438521693175284548269137217843956976354812824691375351782469","m":"ABBBCCDEEAFFGGGDDEHIIIJJJKEHLLMMMNKEHHHOPNNNNQQOOPRRSSTQQOURRRVTTWWUXYYVZZZZXXYYY","f":45,"h":59,"c":{"Cage combinations":44,"Innies (rule of 45)":15,"Locked candidates":23,"Cage arrangement":23,"Outies (rule of 45)":8,"Hidden cage":5,"Innies against outies":21,"Compulsory cage digit":10,"House partition":14,"Hidden single":18,"Hidden pair":2,"Naked single":63,"Naked pair":3,"Hidden triple":1}},
+{"g":"367294158152683749849571263491862537275139684638457921723946815986315472514728396","m":"AABCCDDDDAEBBFFFGGHEIIJJGGKHEEEELMMKNOPQQLRRKNOPSTLUVVSSSSTWUUVXYYZTWaabXZZZWWWbb","f":106,"h":58,"c":{"Cage combinations":30,"Naked pair":2,"Locked candidates":13,"Compulsory cage digit":7,"Cage arrangement":28,"Innies (rule of 45)":14,"Innies against outies":26,"Hidden cage":6,"Outies (rule of 45)":7,"House partition":12,"Naked single":57,"Hidden single":24}},
+{"g":"867314529314925678295867431178459362439682715526173894781596243942738156653241987","m":"ABBBCCCDDABBEEEFFFGGGHHIIFFGJJKKLLLFGJMMNNOOOPQQMMRRSTPPUURRRSTVWUUXXYYTVWZZZXaaT","f":95,"h":60,"c":{"Cage combinations":42,"Naked pair":1,"Locked candidates":14,"Cage arrangement":14,"Outies (rule of 45)":12,"Hidden cage":13,"Innies against outies":19,"Innies (rule of 45)":4,"Compulsory cage digit":5,"House partition":11,"Hidden single":19,"Hidden pair":1,"Naked triple":1,"Naked single":62}},
+{"g":"437625198916487235582931647179562384245378916863149752698753421721894563354216879","m":"AABCCDDDEABBBFGGGEHHIBFGJJKLLIFFMNJKOOIPFMNQKROSPPPQQQRSSPPTUUUVWWWXTYUZVVaaXXYZZ","f":111,"h":54,"c":{"Cage combinations":33,"Compulsory cage digit":8,"Innies (rule of 45)":6,"Locked candidates":9,"Naked pair":1,"Cage arrangement":19,"Innies against outies":20,"Hidden cage":4,"House partition":16,"Outies (rule of 45)":4,"Naked quad":2,"Hidden single":18,"Naked single":63}},
+{"g":"523416879749328561186795423415683297938257146267941358354179682692834715871562934","m":"AABBCDDEEFAGGCHIIIFFGCCHHJJFKKLLLMMJKKNNOOPPPKNNQQQRSTUNVVQRRSTUUWWXXYYTZZWWaaYbb","f":94,"h":62,"c":{"Cage combinations":29,"Naked pair":2,"Locked candidates":12,"Compulsory cage digit":14,"Cage arrangement":26,"Innies against outies":15,"Outies (rule of 45)":13,"Hidden cage":9,"Innies (rule of 45)":6,"House partition":13,"Hidden quad":1,"Hidden single":18,"Naked single":63,"Naked quad":1}},
+{"g":"649213875173658249285947136417532698596184327328769514951426783864371952732895461","m":"ABBBBCCCDAEEFFGHHDIIEJJGKHHILLLJJKMHINLOPPKMQRNNOSSKTQRUVVWWWTQRUUXYYZZZaaaXYbbZZ","f":100,"h":60,"c":{"Cage combinations":48,"Innies (rule of 45)":9,"Outies (rule of 45)":13,"Cage arrangement":20,"Innies against outies":24,"Hidden cage":10,"House partition":14,"Locked candidates":11,"Compulsory cage digit":4,"Naked pair":3,"Naked triple":1,"Hidden single":25,"Naked single":56}},
+{"g":"495631827123847659678529341546713982719284536832956714287495163364178295951362478","m":"AABCCCCCDEABBBBFFDEGHHIJJJDEGKKILLMMNGOOOPPMQNGRSSTTTQNRRRUVVWWXXXUUUWWWXXYYZZZZW","f":41,"h":64,"c":{"Cage combinations":33,"Naked pair":4,"Compulsory cage digit":11,"Innies (rule of 45)":5,"Cage arrangement":24,"Outies (rule of 45)":11,"Locked candidates":16,"Innies against outies":19,"House partition":15,"Naked single":57,"Hidden single":24,"Hidden cage":10}},
+{"g":"159427638423681957768935241915243876347168529682759314574396182236814795891572463","m":"ABBBCCDEEAFFGGDDDHIFJJJKKDHIILLLLMMHIINNNOPQQRRSTOOPPURRSTVWWPURXXTVWYYYZZZTVaabb","f":120,"h":63,"c":{"Cage combinations":37,"Innies (rule of 45)":4,"Compulsory cage digit":7,"Outies (rule of 45)":9,"Hidden cage":9,"Cage arrangement":18,"Innies against outies":21,"Locked candidates":15,"House partition":18,"Hidden triple":1,"Hidden single":24,"Naked single":57,"Naked pair":1}}
+];
+const TIERS=[['Fiendish','The gentlest of the set, and still brutal.'],['Diabolical','Long droughts between digits.'],['Merciless','The highest difficulty scores of the set.']];
+const DEF={'Cage combinations':'Which digit sets add up to the cage total.','Cage arrangement':'Fitting each remaining set into the cells to see which digits land where.','Compulsory cage digit':'A digit in every possible set must be in the cage, so outside cells that see all its spots lose it.','Innies (rule of 45)':'Rows, columns and boxes total 45 each. Subtract whole cages to get the total of the leftover cells.','Outies (rule of 45)':'The same sum, solved for the cells that stick out.','Innies against outies':'The same sum, giving a fixed difference between cells inside and outside.','Hidden cage':'The leftover cells of a house act as an extra cage with a known total.','House partition':'All cage sets in one house must be disjoint and cover 1 to 9. At most eight splits remain when it is used.','Locked candidates':'A digit confined to the overlap of a box and a line.','Naked pair':'Two cells sharing two digits.','Naked triple':'Three cells sharing three digits.','Naked quad':'Four cells sharing four digits.','Hidden pair':'Two digits with only two homes.','Hidden triple':'Three digits with only three homes.','Hidden quad':'Four digits with only four homes.','X-wing':'One digit locked into two rows and two columns.','Swordfish':'One digit locked into three rows and three columns.','Jellyfish':'One digit locked into four rows and four columns.','XY-wing':'Three two-digit cells that force a digit between them.','XYZ-wing':'A three-digit pivot with two wings.'};
+const $=i=>document.getElementById(i),{bit,PC,DG,PEER,nm}=KS,PRE='fks:';
+const load=k=>{try{return JSON.parse(localStorage.getItem(PRE+k))}catch{return null}},store=(k,v)=>{try{localStorage.setItem(PRE+k,JSON.stringify(v))}catch{}};
+PZ.forEach((p,i)=>{p.id='k'+(i+1);p.no=i+1;p.tier=Math.min(2,i*3/PZ.length|0);const o={};[...p.m].forEach((x,c)=>(o[x]??=[]).push(c));p.cages=Object.values(o).map(cells=>({cells,sum:cells.reduce((s,c)=>s+ +p.g[c],0)}))});
+const mem={};const blank=()=>({v:Array(81).fill(0),n:Array(81).fill(0),k:{},t:0,done:false});
+const saved=id=>mem[id]||(mem[id]=load(id)||blank());
+let p,P,s,sel=new Set([0]),cur=0,notes=false,undo=[],redo=[],H=null,msg=null,drag=null;
+const bd=$('bd'),cells=[];
+for(let c=0;c<81;c++){const d=document.createElement('div');d.dataset.c=c;bd.append(d);cells.push(d)}
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 90 90');bd.append(svg);
+const fmt=t=>{const h=t/3600|0,m=(t/60|0)%60,x=String(t%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+const save=()=>{store(p.id,s);store('cur',p.id)};
+
+function cageArt(){
+ const of=P.of,q=.7,seg=[];
+ for(let c=0;c<81;c++){const r=c/9|0,k=c%9,inn=(a,b)=>a>=0&&b>=0&&a<9&&b<9&&of[a*9+b]===of[c],x=k*10,y=r*10;
+  const end=(side,diag)=>side?(diag?-q:0):q;
+  for(const dr of [-1,1])if(!inn(r+dr,k)){const yy=dr<0?y+q:y+10-q;seg.push(`M${x+end(inn(r,k-1),inn(r+dr,k-1))} ${yy}H${x+10-end(inn(r,k+1),inn(r+dr,k+1))}`)}
+  for(const dk of [-1,1])if(!inn(r,k+dk)){const xx=dk<0?x+q:x+10-q;seg.push(`M${xx} ${y+end(inn(r-1,k),inn(r-1,k+dk))}V${y+10-end(inn(r+1,k),inn(r+1,k+dk))}`)}}
+ svg.innerHTML=`<path d="${[1,2,4,5,7,8].map(i=>`M${i*10} 0V90M0 ${i*10}H90`).join('')}" stroke="#d9d9d9" stroke-width=".3"/><path d="M30 0V90M60 0V90M0 30H90M0 60H90" stroke="#000" stroke-width=".55"/><path d="${seg.join('')}" fill="none" stroke="#000" stroke-width=".22" stroke-dasharray="1.1 .7"/><path id="sl" fill="none" stroke="#4474d6" stroke-width=".9"/>`;
+}
+function clashes(){const b=new Set;for(let c=0;c<81;c++)if(s.v[c])for(const o of PEER[c])if(s.v[o]===s.v[c])b.add(c);
+ for(const g of p.cages){const v=g.cells.map(c=>s.v[c]);if(new Set(v.filter(Boolean)).size<v.filter(Boolean).length)g.cells.forEach(c=>s.v[c]&&v.filter(x=>x===s.v[c]).length>1&&b.add(c));else if(v.every(Boolean)&&v.reduce((a,x)=>a+x,0)!==g.sum)g.cells.forEach(c=>b.add(c))}
+ if(msg?.cells)msg.cells.forEach(c=>s.v[c]&&b.add(c));return b}
+function draw(){
+ const bad=clashes(),one=sel.size===1?cur:-1,dv=one>=0?s.v[one]:0,show=H&&H.stage>1?H.st:null,x={};
+ if(show){for(const [c,m] of show.elim)x[c]=m}
+ cells.forEach((d,c)=>{const v=s.v[c],cl=[];
+  if(show){if(show.on.includes(c))cl.push('on');else if(show.region?.includes(c))cl.push('reg')}
+  else if(dv&&v===dv)cl.push('same');
+  if(H&&H.stage===1&&(H.st.region||H.st.on).includes(c))cl.push('reg');
+  if(bad.has(c))cl.push('bad');d.className=cl.join(' ');
+  const g=p.cages[P.of[c]];let h=g.cells[0]===c?`<i>${g.sum}</i>`:'';
+  if(v)h+=`<b>${v}</b>`;else{let m=s.n[c];if(show&&!m&&(x[c]||show.on.includes(c)))m=H.cand[c];if(m)h+='<s>'+[1,2,3,4,5,6,7,8,9].map(k=>m&bit(k)?`<u class="${x[c]&bit(k)?'x':dv===k?'hi':''}">${k}</u>`:'<u></u>').join('')+'</s>'}
+  d.innerHTML=h});
+ const e=[];if(!show)for(const c of sel){const x=c%9*10,y=(c/9|0)*10,w=.45,L=c%9&&sel.has(c-1),R=c%9<8&&sel.has(c+1),U=sel.has(c-9),D=sel.has(c+9);if(!L)e.push(`M${x+w} ${y}v10`);if(!R)e.push(`M${x+10-w} ${y}v10`);if(!U)e.push(`M${x} ${y+w}h10`);if(!D)e.push(`M${x} ${y+10-w}h10`)}
+ $('sl').setAttribute('d',e.join(''));
+ const cnt=Array(10).fill(0);s.v.forEach(v=>cnt[v]++);
+ [...$('pad').children].forEach((b,i)=>{b.className=cnt[i+1]>8?'full':'';b.lastChild.textContent=Math.max(0,9-cnt[i+1])});
+ $('pad').classList.toggle('n',notes);$('nt').setAttribute('aria-pressed',notes);$('sm').setAttribute('aria-pressed',!notes);
+ $('un').disabled=!undo.length;$('re').disabled=!redo.length;
+ info();panel()}
+function info(){const a=[...sel],I=$('info');
+ if(a.length===1){const i=P.of[cur],g=p.cages[i],have=g.cells.map(c=>s.v[c]).filter(Boolean),left=g.sum-have.reduce((x,y)=>x+y,0),hm=have.reduce((m,d)=>m|bit(d),0);
+  const cs=KS.combos(g.cells.length,g.sum).filter(m=>(m&hm)===hm),off=s.k[i]||[];
+  I.innerHTML=`Cage of ${g.cells.length} totals ${g.sum}${have.length&&left>0?`, ${left} left`:''}. Tap a set to cross it out.<div id="sets">${cs.map(m=>`<button data-m="${m}" class="${off.includes(m)?'off':''}">${DG[m].join('')}</button>`).join('')}</div>`}
+ else{const full=p.cages.filter(g=>g.cells.every(c=>sel.has(c))),sum=full.reduce((x,g)=>x+g.sum,0),n=a.length-full.reduce((x,g)=>x+g.cells.length,0);
+  I.textContent=`${a.length} cells selected. ${full.length?`Complete cages inside total ${sum}`:'No complete cage inside'}, with ${n} loose cell${n===1?'':'s'}.`}}
+function panel(){const h=$('hint');$('side').className=msg||H?'h':'';
+ if(msg){h.hidden=false;h.innerHTML=`<h3>${msg.h}</h3><p>${msg.p}</p><div>${msg.b.map((b,i)=>`<button data-i="${i}" class="${i?'':'go'}">${b[0]}</button>`).join('')}</div>`;return}
+ if(!H){h.hidden=true;return}
+ const t=H.st;h.hidden=false;
+ h.innerHTML=`<h3>${t.t}</h3><p>${H.stage===1?`Look in the shaded area${t.put?' for a digit you can place':''}.`:t.text+(t.elim.length?' They are crossed out in red.':'')}</p><div>${H.stage===1?'<button class="go" data-a="show">Explain it</button>':'<button class="go" data-a="do">Apply it</button>'}<button data-a="x">Close</button></div>`}
+const say=(h,p,b=[['OK',()=>{}]],cells)=>{H=null;msg={h,p,b,cells};draw()};
+function change(f){if(s.done)return;const b=JSON.stringify([s.v,s.n]);f();if(JSON.stringify([s.v,s.n])===b)return;undo.push(b);if(undo.length>500)undo.shift();redo=[];H=msg=null;win();save();draw()}
+function place(c,d){s.v[c]=d;s.n[c]=0;for(const o of PEER[c])s.n[o]&=~bit(d);for(const o of p.cages[P.of[c]].cells)s.n[o]&=~bit(d)}
+function win(){if(s.v.join('')===p.g){s.done=true;msg={h:'Solved in '+fmt(s.t),p:`No. ${p.no} is finished. Every step of it was provable.`,b:[['Next puzzle',()=>open(PZ[p.no%PZ.length].id)],['Stay here',()=>{}]]}}}
+function enter(d,asNote){const a=[...sel];if(asNote||a.length>1){const o=a.filter(c=>!s.v[c]);const all=o.every(c=>s.n[c]&bit(d));change(()=>o.forEach(c=>{if(all)s.n[c]&=~bit(d);else s.n[c]|=bit(d)}))}
+ else change(()=>{if(s.v[cur]===d)s.v[cur]=0;else place(cur,d)})}
+const erase=()=>change(()=>sel.forEach(c=>{if(s.v[c])s.v[c]=0;else s.n[c]=0}));
+const step1=(a,b)=>{if(!a.length||s.done)return;b.push(JSON.stringify([s.v,s.n]));[s.v,s.n]=JSON.parse(a.pop());H=msg=null;save();draw()};
+// candidates as the player sees them: notes where there are notes, otherwise all digits not already used by a peer or cage-mate
+function view(){return s.v.map((v,c)=>{if(v)return bit(v);let m=s.n[c]||KS.ALL;for(const o of PEER[c])if(s.v[o])m&=~bit(s.v[o]);for(const o of p.cages[P.of[c]].cells)if(o!==c&&s.v[o])m&=~bit(s.v[o]);return m})}
+function fill(){const cand=view();let go=true;while(go){go=false;for(const g of p.cages){let U=0,ok=0;for(const c of g.cells)U|=cand[c];for(const m of KS.combos(g.cells.length,g.sum))if(!(m&~U)&&g.cells.every(c=>cand[c]&m))ok|=m;for(const c of g.cells)if(cand[c]&~ok){cand[c]&=ok;go=true}}}
+ change(()=>cand.forEach((m,c)=>{if(!s.v[c])s.n[c]=m}))}
+function wrong(){return{v:s.v.flatMap((v,c)=>v&&v!==+p.g[c]?[c]:[]),n:s.n.flatMap((m,c)=>!s.v[c]&&m&&!(m&bit(+p.g[c]))?[c]:[])}}
+const pick=a=>{sel=new Set(a);cur=a[0]};
+function check(){const w=wrong(),n=w.v.length+w.n.length;if(!n)return say('No mistakes','Every digit and note so far is consistent with the solution.');
+ say('Something is wrong',[w.v.length&&`${w.v.length} placed digit${w.v.length>1?'s are':' is'} wrong`,w.n.length&&`${w.n.length} cell${w.n.length>1?'s have':' has'} notes that leave out the right digit`].filter(Boolean).join(', and ')+'.',[['Show me where',()=>{pick([...w.v,...w.n]);msg={h:'Marked on the board',p:'The highlighted cells need another look.',b:[['OK',()=>{}],['Clear them',()=>change(()=>sel.forEach(c=>{s.v[c]=0;s.n[c]=0}))]],cells:w.v}}],['Close',()=>{}]])}
+function hint(){if(s.done)return;const w=wrong();if(w.v.length+w.n.length)return check();
+ const open=s.v.filter(v=>!v).length,un=s.v.filter((v,c)=>!v&&!s.n[c]).length;
+ if(un>open*.4)return say('Fill in notes first?','Hints read your notes. Filling the empty cells with what the cage sums allow skips the routine steps.',[['Fill notes',fill],['Hint anyway',find]]);find()}
+function find(){const cand=view();let st=KS.next(P,KS.mk(cand,s.v));
+ if(!st){const S=KS.mk(KS.fresh(),Array(81).fill(0));for(;;){const t=KS.next(P,S);if(!t)break;const e=t.elim.map(([c,m])=>[c,m&cand[c]]).filter(([c,m])=>m&&!s.v[c]);if(t.put?!s.v[t.put[0]]:e.length){st={...t,elim:e};break}KS.apply(S,t)}}
+ if(!st)return say('No hint found','Try Check to look for mistakes.');msg=null;H={st,stage:1,cand};draw()}
+function applyHint(){const {st,cand}=H;change(()=>{if(st.put)place(...st.put);for(const [c,m] of st.elim)s.n[c]=cand[c]&~m});pick(st.put?[st.put[0]]:st.elim.map(e=>e[0]));draw()}
+function open(id){if(p)save();p=PZ.find(q=>q.id===id)||PZ[0];P=KS.prepare(p.cages);s=saved(p.id);undo=[];redo=[];H=msg=null;pick([0]);save();cageArt();
+ $('nm').textContent=`${TIERS[p.tier][0]} ${p.no}`;
+ const list=Object.entries(p.c).filter(e=>DEF[e[0]]).sort((a,b)=>b[1]-a[1]),mx=list[0][1];
+ $('wt').textContent=`A solver restricted to the named patterns below finished No. ${p.no}, using ${p.h} hard deductions and ${p.f} steps before the first digit. It never tries a digit to see what breaks, and it is not allowed forcing chains, which many solvers count as disguised guessing. Counts show its route; yours may differ.`;
+ $('tech').innerHTML=list.map(([k,n])=>`<div><b>${k}</b><em>${n}</em><span style="--w:${n/mx*100}%"></span><p>${DEF[k]}</p></div>`).join('');
+ clock();draw()}
+function clock(){$('tm').textContent=fmt(s.t)}
+function picker(){$('ls').innerHTML=TIERS.map(([n,d],t)=>`<h3>${n}</h3><p>${d}</p><section>${PZ.filter(q=>q.tier===t).map(q=>{const z=saved(q.id),k=z.v.filter(Boolean).length;return`<button data-id="${q.id}" class="${z.done?'done':''} ${q===p?'cur':''}"><b>No. ${q.no}</b>${z.done?'Solved '+fmt(z.t):z.t>5&&(k||z.n.some(Boolean))?`${k} of 81 placed`:'Not started'}<br>${q.h} hard steps</button>`}).join('')}</section>`).join('');$('dg').showModal()}
+
+$('pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}" aria-label="${d}">${d}<small></small></button>`).join('');
+$('pad').onclick=e=>{const b=e.target.closest('button');if(b)enter(+b.dataset.d,notes)};
+$('un').onclick=()=>step1(undo,redo);$('re').onclick=()=>step1(redo,undo);$('er').onclick=erase;$('nt').onclick=()=>{notes=true;draw()};$('sm').onclick=()=>{notes=false;draw()};$('hb').onclick=hint;$('fl').onclick=fill;$('ck').onclick=check;
+$('rs').onclick=()=>say('Start No. '+p.no+' over?','This clears every digit, note and the timer.',[['Clear it',()=>{s=mem[p.id]=blank();undo=[];redo=[];save();clock()}],['Keep going',()=>{}]]);
+$('hint').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(msg){const f=msg.b[+b.dataset.i][1];msg=null;f();draw();return}const a=b.dataset.a;if(a==='show'){H.stage=2;draw()}else if(a==='do')applyHint();else{H=null;draw()}};
+$('info').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=P.of[cur],m=+b.dataset.m,o=s.k[i]||[];s.k[i]=o.includes(m)?o.filter(x=>x!==m):[...o,m];b.classList.toggle('off');save()};
+$('pk').onclick=picker;$('dx').onclick=()=>$('dg').close();$('dg').onclick=e=>{const b=e.target.closest('[data-id]');if(b){open(b.dataset.id);$('dg').close()}else if(e.target===$('dg'))$('dg').close()};
+const at=e=>{const r=bd.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*9|0,y=(e.clientY-r.top)/r.height*9|0;return x<0||y<0||x>8||y>8?-1:y*9+x};
+bd.onpointerdown=e=>{const c=at(e);if(c<0)return;bd.setPointerCapture(e.pointerId);drag=c;if(H)H=null;if(e.ctrlKey||e.metaKey||e.shiftKey){sel.has(c)&&sel.size>1?sel.delete(c):sel.add(c);cur=[...sel].at(-1)}else pick([c]);draw()};
+bd.onpointermove=e=>{if(drag===null)return;const c=at(e);if(c>=0&&c!==drag&&!sel.has(c)){sel.add(c);cur=c;draw()}if(c>=0)drag=c};
+bd.onpointerup=bd.onpointercancel=()=>drag=null;
+addEventListener('keydown',e=>{if($('dg').open||e.altKey)return;const k=e.key,z=/^(Digit|Numpad)([1-9])$/.exec(e.code);
+ if(e.ctrlKey||e.metaKey){if(k.toLowerCase()==='z'){e.preventDefault();e.shiftKey?step1(redo,undo):step1(undo,redo)}else if(k.toLowerCase()==='y'){e.preventDefault();step1(redo,undo)}return}
+ if(z){enter(+z[2],notes!==e.shiftKey);e.preventDefault()}else if(k==='Backspace'||k==='Delete'||k==='0'){erase();e.preventDefault()}else if(k==='n'){notes=!notes;draw()}else if(k==='h')hint();else if(k==='Escape'){H=msg=null;draw()}
+ else if(k.startsWith('Arrow')&&(document.activeElement===bd||document.activeElement===document.body)){e.preventDefault();const r=cur/9|0,c=cur%9,n=k==='ArrowUp'?(r+8)%9*9+c:k==='ArrowDown'?(r+1)%9*9+c:k==='ArrowLeft'?r*9+(c+8)%9:r*9+(c+1)%9;if(e.shiftKey){sel.add(n);cur=n}else pick([n]);H=null;draw()}});
+setInterval(()=>{if(s&&!s.done&&!document.hidden&&!$('dg').open){s.t++;clock();if(s.t%5===0)save()}},1000);
+addEventListener('pagehide',()=>s&&save());
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({id:p.id,s,notes}));
+const start=d=>{if(d?.s&&d.id)mem[d.id]=d.s;notes=!!d?.notes;open(d?.id||load('cur')||'k1')};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+<script>
+// Offline support, and a request that the browser keep saved games
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+</script></body></html>
