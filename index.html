@@ -40,16 +40,16 @@ main{max-width:1000px;margin:auto;padding-bottom:20px}
 #tools{display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border:1px solid var(--edge);border-radius:12px;width:100%;max-width:420px;margin:auto}#tools button{min-height:48px;padding:0}#tools #pk{color:#e9ab53}#tools :disabled{opacity:.4}
 #keys{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:14px;align-items:stretch}
 #pad{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:#c8c8c8;border-radius:10px;overflow:hidden}#pad button{background:#fff;color:var(--blue);border-radius:0;min-height:60px;padding:0;font:400 35px/1 var(--num);position:relative}#pad button:active{background:#e3eafa}
-#pad small{position:absolute;right:6px;bottom:5px;font:500 13px/1 "Baloo 2",sans-serif;color:#6a7079}#pad .full{color:#b4c2e4}#pad.n button{font:900 21px/1 var(--num);color:#000}#pad.n .full{color:#aaa}
+#pad .full{color:#b4c2e4}#pad.n button{font:900 21px/1 var(--num);color:#000}#pad.n .full{color:#aaa}
 #strip{display:grid;background:var(--panel);border:1px solid var(--edge);border-radius:10px;overflow:hidden}#strip button{padding:0;border-radius:9px;font-size:14px;line-height:1.05}#sm{font:400 27px/1 var(--num)!important;color:#7ea2f0}#strip [aria-pressed=true]{background:#22305e;box-shadow:inset 0 0 10px 2px var(--blue)}#nt span{display:block;letter-spacing:.2em;padding-left:.2em}
-#hint{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:12px 14px}#hint h3{font-size:21px;margin-bottom:4px}#hint p{margin:0 0 10px}#hint div{display:flex;flex-wrap:wrap;gap:8px}#hint button{background:var(--bg)}#hint button.go{background:var(--blue);color:#fff}
+#hint{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:12px 14px}#hint{position:relative}#hint h3{font-size:21px;margin-bottom:4px;padding-right:40px}#hint .x{position:absolute;top:2px;right:2px;padding:0;width:44px;background:none}#hint .x svg{width:24px;height:24px}#hint p{margin:0 0 10px}#hint div{display:flex;flex-wrap:wrap;gap:8px}#hint button{background:var(--bg)}#hint button.go{background:var(--blue);color:#fff}
 @media(max-width:899px){
 #side.h>:not(#hint):not(#meta){display:none}
 /* board and controls share exactly one screen; the keypad takes whatever height is left */
 main{--h:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:max(var(--h),480px);padding:0 0 8px;display:flex;flex-direction:column}
 #bd{flex:none;max-width:min(560px,calc(var(--h) - 260px))}
 #side{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:0 12px}
-#meta,#tools{flex:none}#keys{flex:1;max-height:250px;min-height:0}#pad button{min-height:0;font-size:31px}#strip button{min-height:0}
+#meta,#tools{flex:none}#keys{flex:1;max-height:250px;min-height:0}#pad{container-type:size;grid-auto-rows:1fr}#pad button{min-height:0;font-size:21cqh}#pad.n button{font-size:13cqh}#strip button{min-height:0}
 #hint{min-height:0;display:flex;flex-direction:column}#hint p{overflow-y:auto;overscroll-behavior:contain}#hint h3,#hint div{flex:none}
 }
 @media(min-width:900px){main{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:0 24px;padding-top:16px}}
@@ -58,7 +58,7 @@ main{--h:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom
 <main>
 <div id="bd" tabindex="0" role="application" aria-label="Killer sudoku board. Arrow keys move, digits enter, shift with a digit adds a note."></div>
 <div id="side">
-<div id="meta"><span id="tm" aria-label="Time">0:00</span><span id="nm"></span><div><button id="ck">Check</button><button id="rs">Restart</button></div></div>
+<div id="meta"><span id="tm" aria-label="Time">0:00</span><span id="nm"></span><div><button id="rs">Restart</button></div></div>
 <div id="tools"><button id="pk" aria-label="Puzzles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v2.2H3zM3 10.9h18v2.2H3zM3 16.8h18V19H3z"/></svg></button><button id="un" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.62-3.62A8 8 0 0 1 20.1 16l2.37-.78A10.5 10.5 0 0 0 12.5 8z"/></svg></button><button id="re" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4 10.6A10.5 10.5 0 0 0 1.53 15.22L3.9 16a8 8 0 0 1 12.72-3.62L13 16h9V7z"/></svg></button><button id="hb" aria-label="Hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9zM12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"/></svg></button><button id="er" aria-label="Erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg></button></div>
 <div id="keys"><div id="pad"></div><div id="strip"><button id="sm" aria-label="Enter digits">1</button><button id="nt" aria-label="Enter notes"><span>123</span><span>456</span><span>789</span></button><button id="fl" aria-label="Fill notes automatically">Auto<br>notes</button></div></div>
 <section id="hint" hidden aria-live="polite"></section>
@@ -292,35 +292,36 @@ function cageArt(){
   for(const dk of [-1,1])if(!inn(r,k+dk)){const xx=dk<0?x+q:x+10-q;seg.push(`M${xx} ${y+end(inn(r-1,k),inn(r-1,k+dk))}V${y+10-end(inn(r+1,k),inn(r+1,k+dk))}`)}}
  svg.innerHTML=`<path d="${[1,2,4,5,7,8].map(i=>`M${i*10} 0V90M0 ${i*10}H90`).join('')}" stroke="#d9d9d9" stroke-width=".3"/><path d="M30 0V90M60 0V90M0 30H90M0 60H90" stroke="#000" stroke-width=".55"/><path d="${seg.join('')}" fill="none" stroke="#000" stroke-width=".22" stroke-dasharray="1.1 .7"/><path id="sl" fill="none" stroke="#4474d6" stroke-width=".9"/>`;
 }
-function clashes(){const b=new Set;for(let c=0;c<81;c++)if(s.v[c])for(const o of PEER[c])if(s.v[o]===s.v[c])b.add(c);
- for(const g of p.cages){const v=g.cells.map(c=>s.v[c]);if(new Set(v.filter(Boolean)).size<v.filter(Boolean).length)g.cells.forEach(c=>s.v[c]&&v.filter(x=>x===s.v[c]).length>1&&b.add(c));else if(v.every(Boolean)&&v.reduce((a,x)=>a+x,0)!==g.sum)g.cells.forEach(c=>b.add(c))}
- if(msg?.cells)msg.cells.forEach(c=>s.v[c]&&b.add(c));return b}
+// a placed digit that differs from the solution; notes never count
+const isWrong=c=>s.v[c]&&s.v[c]!==+p.g[c];
 function draw(){
- const bad=clashes(),one=sel.size===1?cur:-1,dv=one>=0?s.v[one]:0,show=H&&H.stage>1?H.st:null,x={};
+ const one=sel.size===1?cur:-1,dv=one>=0?s.v[one]:0,show=H&&H.stage>1?H.st:null,x={};
  if(show){for(const [c,m] of show.elim)x[c]=m}
  cells.forEach((d,c)=>{const v=s.v[c],cl=[];
   if(show){if(show.on.includes(c))cl.push('on');else if(show.region?.includes(c))cl.push('reg')}
   else if(dv&&v===dv)cl.push('same');
   if(H&&H.stage===1&&(H.st.region||H.st.on).includes(c))cl.push('reg');
-  if(bad.has(c))cl.push('bad');d.className=cl.join(' ');
+  if(isWrong(c))cl.push('bad');d.className=cl.join(' ');
   const g=p.cages[P.of[c]];let h=g.cells[0]===c?`<i>${g.sum}</i>`:'';
   if(v)h+=`<b>${v}</b>`;else{let m=s.n[c];if(show&&!m&&(x[c]||show.on.includes(c)))m=H.cand[c];if(m)h+='<s>'+[1,2,3,4,5,6,7,8,9].map(k=>m&bit(k)?`<u class="${x[c]&bit(k)?'x':dv===k?'hi':''}">${k}</u>`:'<u></u>').join('')+'</s>'}
   d.innerHTML=h});
  const e=[];if(!show)for(const c of sel){const x=c%9*10,y=(c/9|0)*10,w=.45,L=c%9&&sel.has(c-1),R=c%9<8&&sel.has(c+1),U=sel.has(c-9),D=sel.has(c+9);if(!L)e.push(`M${x+w} ${y}v10`);if(!R)e.push(`M${x+10-w} ${y}v10`);if(!U)e.push(`M${x} ${y+w}h10`);if(!D)e.push(`M${x} ${y+10-w}h10`)}
  $('sl').setAttribute('d',e.join(''));
  const cnt=Array(10).fill(0);s.v.forEach(v=>cnt[v]++);
- [...$('pad').children].forEach((b,i)=>{b.className=cnt[i+1]>8?'full':'';b.lastChild.textContent=Math.max(0,9-cnt[i+1])});
+ [...$('pad').children].forEach((b,i)=>{b.className=cnt[i+1]>8?'full':'';});
  $('pad').classList.toggle('n',notes);$('nt').setAttribute('aria-pressed',notes);$('sm').setAttribute('aria-pressed',!notes);
  $('un').disabled=!undo.length;$('re').disabled=!redo.length;
  panel()}
+const X='<button class="x" data-a="x" aria-label="Close and go back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button>';
 function panel(){const h=$('hint');$('side').className=msg||H?'h':'';
- if(msg){h.hidden=false;h.innerHTML=`<h3>${msg.h}</h3><p>${msg.p}</p><div>${msg.b.map((b,i)=>`<button data-i="${i}" class="${i?'':'go'}">${b[0]}</button>`).join('')}</div>`;return}
+ if(msg){h.hidden=false;h.innerHTML=X+`<h3>${msg.h}</h3><p>${msg.p}</p><div>${msg.b.map((b,i)=>`<button data-i="${i}" class="${i?'':'go'}">${b[0]}</button>`).join('')}</div>`;return}
  if(!H){h.hidden=true;return}
  const t=H.st;h.hidden=false;
- h.innerHTML=`<h3>${t.t}</h3><p>${H.stage===1?`Look in the shaded area${t.put?' for a digit you can place':''}.`:t.text+(t.elim.length?' They are crossed out in red.':'')}</p><div>${H.stage===1?'<button class="go" data-a="show">Explain it</button>':'<button class="go" data-a="do">Apply it</button>'}<button data-a="x">Close</button></div>`}
-const say=(h,p,b=[['OK',()=>{}]],cells)=>{H=null;msg={h,p,b,cells};draw()};
+ h.innerHTML=X+`<h3>${t.t}</h3><p>${H.stage===1?`Look in the shaded area${t.put?' for a digit you can place':''}.`:t.text+(t.elim.length?' They are crossed out in red.':'')}</p><div>${H.stage===1?'<button class="go" data-a="show">Explain it</button>':'<button class="go" data-a="do">Apply it</button>'}</div>`}
+const say=(h,p,b=[['OK',()=>{}]])=>{H=null;msg={h,p,b};draw()};
 function change(f){if(s.done)return;const b=JSON.stringify([s.v,s.n]);f();if(JSON.stringify([s.v,s.n])===b)return;undo.push(b);if(undo.length>500)undo.shift();redo=[];H=msg=null;win();save();draw()}
-function place(c,d){s.v[c]=d;s.n[c]=0;for(const o of PEER[c])s.n[o]&=~bit(d);for(const o of p.cages[P.of[c]].cells)s.n[o]&=~bit(d)}
+// a wrong digit leaves every note alone, so erasing it brings the cell's notes back
+function place(c,d){s.v[c]=d;if(isWrong(c))return;s.n[c]=0;for(const o of PEER[c])s.n[o]&=~bit(d);for(const o of p.cages[P.of[c]].cells)s.n[o]&=~bit(d)}
 function win(){if(s.v.join('')===p.g){s.done=true;msg={h:'Solved in '+fmt(s.t),p:`No. ${p.no} is finished. Every step of it was provable.`,b:[['Next puzzle',()=>open(PZ[p.no%PZ.length].id)],['Stay here',()=>{}]]}}}
 function enter(d,asNote){const a=[...sel];if(asNote||a.length>1){const o=a.filter(c=>!s.v[c]);const all=o.every(c=>s.n[c]&bit(d));change(()=>o.forEach(c=>{if(all)s.n[c]&=~bit(d);else s.n[c]|=bit(d)}))}
  else change(()=>{if(s.v[cur]===d)s.v[cur]=0;else place(cur,d)})}
@@ -332,14 +333,15 @@ function fill(){const cand=view();let go=true;while(go){go=false;for(const g of 
  change(()=>cand.forEach((m,c)=>{if(!s.v[c])s.n[c]=m}))}
 function wrong(){return{v:s.v.flatMap((v,c)=>v&&v!==+p.g[c]?[c]:[]),n:s.n.flatMap((m,c)=>!s.v[c]&&m&&!(m&bit(+p.g[c]))?[c]:[])}}
 const pick=a=>{sel=new Set(a);cur=a[0]};
-function check(){const w=wrong(),n=w.v.length+w.n.length;if(!n)return say('No mistakes','Every digit and note so far is consistent with the solution.');
- say('Something is wrong',[w.v.length&&`${w.v.length} placed digit${w.v.length>1?'s are':' is'} wrong`,w.n.length&&`${w.n.length} cell${w.n.length>1?'s have':' has'} notes that leave out the right digit`].filter(Boolean).join(', and ')+'.',[['Show me where',()=>{pick([...w.v,...w.n]);msg={h:'Marked on the board',p:'The highlighted cells need another look.',b:[['OK',()=>{}],['Clear them',()=>change(()=>sel.forEach(c=>{s.v[c]=0;s.n[c]=0}))]],cells:w.v}}],['Close',()=>{}]])}
+function check(){const w=wrong();
+ if(w.v.length)return say('Fix the red digits first',`${w.v.length===1?'One placed digit is':w.v.length+' placed digits are'} wrong, so a hint built on ${w.v.length===1?'it':'them'} would mislead you.`);
+ say('A note is missing',`${w.n.length===1?'One cell has':w.n.length+' cells have'} notes that leave out the right digit, so a hint would mislead you.`,[['Show me where',()=>pick(w.n)]])}
 function hint(){if(s.done)return;const w=wrong();if(w.v.length+w.n.length)return check();
  const open=s.v.filter(v=>!v).length,un=s.v.filter((v,c)=>!v&&!s.n[c]).length;
  if(un>open*.4)return say('Fill in notes first?','Hints read your notes. Filling the empty cells with what the cage sums allow skips the routine steps.',[['Fill notes',fill],['Hint anyway',find]]);find()}
 function find(){const cand=view();let st=KS.next(P,KS.mk(cand,s.v));
  if(!st){const S=KS.mk(KS.fresh(),Array(81).fill(0));for(;;){const t=KS.next(P,S);if(!t)break;const e=t.elim.map(([c,m])=>[c,m&cand[c]]).filter(([c,m])=>m&&!s.v[c]);if(t.put?!s.v[t.put[0]]:e.length){st={...t,elim:e};break}KS.apply(S,t)}}
- if(!st)return say('No hint found','Try Check to look for mistakes.');msg=null;H={st,stage:1,cand};draw()}
+ if(!st)return say('No hint found','Try Auto notes, then ask again.');msg=null;H={st,stage:1,cand};draw()}
 function applyHint(){const {st,cand}=H;change(()=>{if(st.put)place(...st.put);for(const [c,m] of st.elim)s.n[c]=cand[c]&~m});pick(st.put?[st.put[0]]:st.elim.map(e=>e[0]));draw()}
 function open(id){if(p)save();p=PZ.find(q=>q.id===id)||PZ[0];P=KS.prepare(p.cages);s=saved(p.id);undo=[];redo=[];H=msg=null;pick([0]);save();cageArt();
  $('nm').textContent=`${TIERS[p.tier][0]} ${p.no}`;
@@ -350,14 +352,14 @@ function open(id){if(p)save();p=PZ.find(q=>q.id===id)||PZ[0];P=KS.prepare(p.cage
 function clock(){$('tm').textContent=fmt(s.t)}
 function picker(){$('ls').innerHTML=TIERS.map(([n,d],t)=>`<h3>${n}</h3><p>${d}</p><section>${PZ.filter(q=>q.tier===t).map(q=>{const z=saved(q.id),k=z.v.filter(Boolean).length;return`<button data-id="${q.id}" class="${z.done?'done':''} ${q===p?'cur':''}"><b>No. ${q.no}</b>${z.done?'Solved '+fmt(z.t):z.t>5&&(k||z.n.some(Boolean))?`${k} of 81 placed`:'Not started'}<br>${q.h} hard steps</button>`}).join('')}</section>`).join('');$('dg').showModal()}
 
-$('pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}" aria-label="${d}">${d}<small></small></button>`).join('');
+$('pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}" aria-label="${d}">${d}</button>`).join('');
 $('pad').onclick=e=>{const b=e.target.closest('button');if(b)enter(+b.dataset.d,notes)};
-$('un').onclick=()=>step1(undo,redo);$('re').onclick=()=>step1(redo,undo);$('er').onclick=erase;$('nt').onclick=()=>{notes=true;draw()};$('sm').onclick=()=>{notes=false;draw()};$('hb').onclick=hint;$('fl').onclick=fill;$('ck').onclick=check;
+$('un').onclick=()=>step1(undo,redo);$('re').onclick=()=>step1(redo,undo);$('er').onclick=erase;$('nt').onclick=()=>{notes=true;draw()};$('sm').onclick=()=>{notes=false;draw()};$('hb').onclick=hint;$('fl').onclick=fill;
 $('rs').onclick=()=>say('Start No. '+p.no+' over?','This clears every digit, note and the timer.',[['Clear it',()=>{s=mem[p.id]=blank();undo=[];redo=[];save();clock()}],['Keep going',()=>{}]]);
-$('hint').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(msg){const f=msg.b[+b.dataset.i][1];msg=null;f();draw();return}const a=b.dataset.a;if(a==='show'){H.stage=2;draw()}else if(a==='do')applyHint();else{H=null;draw()}};
+$('hint').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='x'){H=msg=null;draw();return}if(msg){const f=msg.b[+b.dataset.i][1];msg=null;f();draw();return}const a=b.dataset.a;if(a==='show'){H.stage=2;draw()}else if(a==='do')applyHint();else{H=null;draw()}};
 $('pk').onclick=picker;$('dx').onclick=()=>$('dg').close();$('dg').onclick=e=>{const b=e.target.closest('[data-id]');if(b){open(b.dataset.id);$('dg').close()}else if(e.target===$('dg'))$('dg').close()};
 const at=e=>{const r=bd.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*9|0,y=(e.clientY-r.top)/r.height*9|0;return x<0||y<0||x>8||y>8?-1:y*9+x};
-bd.onpointerdown=e=>{const c=at(e);if(c<0)return;bd.setPointerCapture(e.pointerId);drag=c;if(H)H=null;if(e.ctrlKey||e.metaKey||e.shiftKey){sel.has(c)&&sel.size>1?sel.delete(c):sel.add(c);cur=[...sel].at(-1)}else pick([c]);draw()};
+bd.onpointerdown=e=>{const c=at(e);if(c<0)return;bd.setPointerCapture(e.pointerId);drag=c;H=msg=null;if(e.ctrlKey||e.metaKey||e.shiftKey){sel.has(c)&&sel.size>1?sel.delete(c):sel.add(c);cur=[...sel].at(-1)}else pick([c]);draw()};
 bd.onpointermove=e=>{if(drag===null)return;const c=at(e);if(c>=0&&c!==drag&&!sel.has(c)){sel.add(c);cur=c;draw()}if(c>=0)drag=c};
 bd.onpointerup=bd.onpointercancel=()=>drag=null;
 addEventListener('keydown',e=>{if($('dg').open||e.altKey)return;const k=e.key,z=/^(Digit|Numpad)([1-9])$/.exec(e.code);
