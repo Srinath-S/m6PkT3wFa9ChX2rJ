@@ -42,7 +42,8 @@ main{max-width:1000px;margin:auto;padding-bottom:20px}
 #pad{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:#c8c8c8;border-radius:10px;overflow:hidden}#pad button{background:#fff;color:var(--blue);border-radius:0;min-height:60px;padding:0;font:400 35px/1 var(--num);position:relative}#pad button:active{background:#e3eafa}
 #pad .full{color:#b4c2e4}#pad.n button{font:900 21px/1 var(--num);color:#000}#pad.n .full{color:#aaa}
 #strip{display:grid;background:var(--panel);border:1px solid var(--edge);border-radius:10px;overflow:hidden}#strip button{padding:0;border-radius:9px;font-size:14px;line-height:1.05}#sm{font:400 27px/1 var(--num)!important;color:#7ea2f0}#strip [aria-pressed=true]{background:#22305e;box-shadow:inset 0 0 10px 2px var(--blue)}#nt span{display:block;letter-spacing:.2em;padding-left:.2em}
-#hint{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:12px 14px}#hint{position:relative}#hint h3{font-size:21px;margin-bottom:4px;padding-right:40px}#hint .x{position:absolute;top:2px;right:2px;padding:0;width:44px;background:none}#hint .x svg{width:24px;height:24px}#hint p{margin:0 0 10px}#hint div{display:flex;flex-wrap:wrap;gap:8px}#hint button{background:var(--bg)}#hint button.go{background:var(--blue);color:#fff}
+#hint{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:12px 14px}#hint{position:relative}#hint h3{font-size:21px;margin-bottom:4px;padding-right:40px}#hint ol{list-style:none;margin:2px 0 10px;padding:0;overflow-y:auto;overscroll-behavior:contain;max-height:380px}#hint li button{display:block;width:100%;text-align:left;background:none;padding:5px 8px;min-height:34px;line-height:1.35}#hint li b{font-weight:600}#hint li span{display:block;color:#fff}#hint li [aria-current]{background:var(--bg)}#hint :disabled{opacity:.4}
+#hint .x{position:absolute;top:2px;right:2px;padding:0;width:44px;background:none}#hint .x svg{width:24px;height:24px}#hint p{margin:0 0 10px}#hint div{display:flex;flex-wrap:wrap;gap:8px}#hint button{background:var(--bg)}#hint button.go{background:var(--blue);color:#fff}
 @media(max-width:899px){
 #side.h>:not(#hint):not(#meta){display:none}
 /* board and controls share exactly one screen; the keypad takes whatever height is left */
@@ -50,7 +51,7 @@ main{--h:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom
 #bd{flex:none;max-width:min(560px,calc(var(--h) - 260px))}
 #side{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:0 12px}
 #meta,#tools{flex:none}#keys{flex:1;max-height:250px;min-height:0}#pad{container-type:size;grid-auto-rows:1fr}#pad button{min-height:0;font-size:21cqh}#pad.n button{font-size:13cqh}#strip button{min-height:0}
-#hint{min-height:0;display:flex;flex-direction:column}#hint p{overflow-y:auto;overscroll-behavior:contain}#hint h3,#hint div{flex:none}
+#hint{min-height:0;display:flex;flex-direction:column}#hint p{overflow-y:auto;overscroll-behavior:contain}#hint ol{flex:0 1 auto;min-height:0}#hint h3,#hint div{flex:none}
 }
 @media(min-width:900px){main{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:0 24px;padding-top:16px}}
 </style>
@@ -141,7 +142,7 @@ const T=[];const add=(f,...a)=>T.push((P,S)=>f(P,S,...a));
 const stale=(S,key,cells)=>{const t=S.chk.get(key);S.chk.set(key,S.now);if(t===undefined)return true;for(const c of cells)if(S.ver[c]>t)return true;return false};
 
 add(function naked(P,S){for(let c=0;c<81;c++)if(!S.val[c]&&PC[S.cand[c]]===1){const d=DG[S.cand[c]][0];return step('Naked single',.2,[],[c],`${nm(c)} has only one candidate left: ${d}.`,{put:[c,d]})}});
-add(function hidden(P,S){for(let h=0;h<27;h++)for(let d=1;d<10;d++){let n=0,at;for(const c of H[h])if(S.cand[c]&bit(d)){n++;at=c}if(n===1&&!S.val[at])return step('Hidden single',.6,[],[at],`In ${hn(h)}, ${d} fits only in ${nm(at)}.`,{put:[at,d],region:H[h]})}});
+add(function hidden(P,S){for(let h=0;h<27;h++)for(let d=1;d<10;d++){let n=0,at;for(const c of H[h])if(S.cand[c]&bit(d)){n++;at=c}if(n===1&&!S.val[at])return step('Hidden single',.6,[],[at],`In ${hn(h)}, ${d} fits only in ${nm(at)}.`,{put:[at,d],region:H[h],dep:[H[h],bit(d)]})}});
 add(function combo(P,S){for(let i=0;i<P.cages.length;i++){const g=P.cages[i];if(!stale(S,'c'+i,g.cells))continue;let U=0;for(const c of g.cells)U|=S.cand[c];let ok=0,n=0;
   for(const m of combos(g.cells.length,g.sum))if(!(m&~U)&&g.cells.every(c=>S.cand[c]&m)){ok|=m;n++}
   const e=[];for(const c of g.cells)el(S.cand,c,~ok&ALL,e);
@@ -165,16 +166,16 @@ function linear(P,S,lo,hi){for(let q=0;q<P.lin.length;q++){const L=P.lin[q],nh=L
 add(linear,0,3.2);
 add(function locked(P,S){for(let h=0;h<27;h++)for(let d=1;d<10;d++){const cs=H[h].filter(c=>S.cand[c]&bit(d));if(cs.length<2||cs.length>3)continue;
   for(const g of h<18?[18+B(cs[0])]:[R(cs[0]),9+C(cs[0])]){const s=H[g];if(!cs.every(c=>s.includes(c)))continue;const e=[];for(const c of s)if(!cs.includes(c))el(S.cand,c,bit(d),e);
-   if(e.length)return step('Locked candidates',2,e,cs,`In ${hn(h)}, every ${d} lies inside ${hn(g)}. That is where ${hn(g)} gets its ${d}, so the rest of ${hn(g)} loses it.`,{region:H[h]})}}});
+   if(e.length)return step('Locked candidates',2,e,cs,`In ${hn(h)}, every ${d} lies inside ${hn(g)}. That is where ${hn(g)} gets its ${d}, so the rest of ${hn(g)} loses it.`,{region:H[h],dep:[H[h],bit(d)]})}}});
 function nakedSet(P,S,k){for(let h=0;h<27;h++){const cs=H[h].filter(c=>PC[S.cand[c]]>1&&PC[S.cand[c]]<=k);if(cs.length<k)continue;for(const x of combs(cs,k)){let m=0;for(const c of x)m|=S.cand[c];if(PC[m]!==k)continue;const e=[];for(const c of H[h])if(!x.includes(c))el(S.cand,c,m,e);
   if(e.length)return step('Naked '+['pair','triple','quad'][k-2],[2,3.6,6][k-2],e,x,`${nms(x)} hold only ${dl(m)} between them, so they use those digits up in ${hn(h)}.`,{region:H[h]})}}}
 function hiddenSet(P,S,k){for(let h=0;h<27;h++){const pos=[];for(let d=1;d<10;d++){let m=0;H[h].forEach((c,i)=>{if(S.cand[c]&bit(d))m|=1<<i});if(PC[m]>1&&PC[m]<=k)pos.push([d,m])}if(pos.length<k)continue;
   for(const x of combs(pos,k)){let m=0,ds=0;for(const [d,p] of x){m|=p;ds|=bit(d)}if(PC[m]!==k)continue;const cs=H[h].filter((_,i)=>m>>i&1),e=[];for(const c of cs)el(S.cand,c,~ds&ALL,e);
-   if(e.length)return step('Hidden '+['pair','triple','quad'][k-2],[3,5,7.5][k-2],e,cs,`In ${hn(h)}, ${dl(ds)} fit only in ${nms(cs)}. Those cells can hold nothing else.`,{region:H[h]})}}}
+   if(e.length)return step('Hidden '+['pair','triple','quad'][k-2],[3,5,7.5][k-2],e,cs,`In ${hn(h)}, ${dl(ds)} fit only in ${nms(cs)}. Those cells can hold nothing else.`,{region:H[h],dep:[H[h],ds]})}}}
 add(nakedSet,2);add(hiddenSet,2);
 add(function must(P,S){for(const [k,a] of [['m',P.cages],['v',P.virt]])for(let i=0;i<a.length;i++){const g=a[i];if(g.cells.length>6)continue;const {ok}=arrange(S.cand,g.cells,g.sum);let m=ALL;for(const x of ok)m&=x;
   for(const d of DG[m&ALL]){const cs=g.cells.filter(c=>S.cand[c]&bit(d));if(!ok.length||cs.length<2)continue;const e=[];for(let c=0;c<81;c++)if(!g.cells.includes(c)&&S.cand[c]&bit(d)&&cs.every(o=>SEE[c][o]))el(S.cand,c,bit(d),e);
-   if(e.length)return step('Compulsory cage digit',k==='m'?3:4.2,e,cs,`${k==='m'?`The ${g.sum} cage`:`In ${hn(g.h)}, the cells outside its complete cages (${nms(g.cells)}) total ${g.sum}. That group`} contains a ${d} in every possible set, and it must sit in ${cs.length===2?nm(cs[0])+' or '+nm(cs[1]):'one of '+nms(cs)}. Any cell that sees all of those cannot be ${d}.`,{region:g.cells})}}});
+   if(e.length)return step('Compulsory cage digit',k==='m'?3:4.2,e,cs,`${k==='m'?`The ${g.sum} cage`:`In ${hn(g.h)}, the cells outside its complete cages (${nms(g.cells)}) total ${g.sum}. That group`} contains a ${d} in every possible set, and it must sit in ${cs.length===2?nm(cs[0])+' or '+nm(cs[1]):'one of '+nms(cs)}. Any cell that sees all of those cannot be ${d}.`,{region:g.cells,dep:[g.cells,ALL]})}}});
 add(function perm(P,S){for(let i=0;i<P.cages.length;i++){const g=P.cages[i];if(!stale(S,'p'+i,g.cells))continue;const {sup,ok}=arrange(S.cand,g.cells,g.sum),e=[];g.cells.forEach((c,k)=>el(S.cand,c,~sup[k]&ALL,e));
   if(ok.length<9&&e.length)return step('Cage arrangement',3.4,e,g.cells,`The ${g.sum} cage is down to ${ok.length===1?'the set '+set(ok[0]):'the sets '+list(ok.map(set))}. Fitting ${ok.length===1?'it':'each'} into the cells' remaining candidates never puts the struck digits there.`)}});
 add(linear,3.2,4.8);
@@ -185,7 +186,7 @@ add(hiddenSet,3);
 add(linear,4.8,6.2);
 function fish(P,S,k){for(const o of [0,9])for(let d=1;d<10;d++){const b=bit(d),L=[];for(let i=0;i<9;i++){let m=0;H[o+i].forEach((c,j)=>{if(S.cand[c]&b)m|=1<<j});if(PC[m]>1&&PC[m]<=k)L.push([i,m])}if(L.length<k)continue;
   for(const x of combs(L,k)){let m=0;for(const l of x)m|=l[1];if(PC[m]!==k)continue;const e=[],on=[],ls=x.map(l=>l[0]);for(let j=0;j<9;j++)if(m>>j&1)for(const c of H[9-o+j]){const i=o?C(c):R(c);if(ls.includes(i)){if(S.cand[c]&b)on.push(c)}else el(S.cand,c,b,e)}
-   if(e.length){const cv=DG[m].map(String),w=o?['columns','rows']:['rows','columns'];return step(['X-wing','Swordfish','Jellyfish'][k-2],[5.5,8.5,12][k-2],e,on,`In ${w[0]} ${list(ls.map(i=>i+1+''))}, ${d} is confined to ${w[1]} ${list(cv)}. Those ${k} ${w[0]} use up the ${d} in each of those ${w[1]}, so it goes from the rest of them.`)}}}}
+   if(e.length){const cv=DG[m].map(String),w=o?['columns','rows']:['rows','columns'];return step(['X-wing','Swordfish','Jellyfish'][k-2],[5.5,8.5,12][k-2],e,on,`In ${w[0]} ${list(ls.map(i=>i+1+''))}, ${d} is confined to ${w[1]} ${list(cv)}. Those ${k} ${w[0]} use up the ${d} in each of those ${w[1]}, so it goes from the rest of them.`,{dep:[ls.flatMap(i=>H[o+i]),b]})}}}}
 add(fish,2);
 add(function part(P,S){for(let q=0;q<P.houses.length;q++){const {h,parts}=P.houses[q];if(!stale(S,'h'+q,H[h]))continue;
   const A=parts.map(p=>arrange(S.cand,p.cells,p.sum));if(A.some(a=>!a.ok.length||a.ok.length>40))continue;
@@ -212,7 +213,13 @@ function solve(P,keep){const S=mk(fresh(),Array(81).fill(0)),steps=[],cnt={};let
  while(left){const s=next(P,S);if(!s)return{ok:false,left,S};n++;
   if(s.put){left--;if(!first)first=n}if(s.w>=4){score+=s.w;hard++}cnt[s.t]=(cnt[s.t]||0)+1;if(keep)steps.push(s);apply(S,s);if(S.cand.some(m=>!m))return{ok:false,bad:true,left,S}}
  return{ok:true,score,first,hard,n,cnt,steps,val:S.val}}
-return{ALL,bit,PC,DG,H,R,C,B,SEE,PEER,combos,nm,prepare,fresh,mk,next,apply,solve}
+// keep only the steps that the last one rests on, directly or through other steps
+function trim(steps){const by=new Map,need=new Set([steps.length-1]);
+ const deps=steps.map((s,i)=>{const [cs,m]=s.dep||[s.on,ALL],d=new Set;for(const c of cs)for(const k of DG[m]){const j=by.get(c*10+k);if(j!==undefined)d.add(j)}
+  for(const [c,e] of s.elim)for(const k of DG[e])by.set(c*10+k,i);return d});
+ for(let i=steps.length-1;i>=0;i--)if(need.has(i))for(const j of deps[i])need.add(j);
+ return steps.filter((_,i)=>need.has(i))}
+return{trim,ALL,bit,PC,DG,H,R,C,B,SEE,PEER,combos,nm,prepare,fresh,mk,next,apply,solve}
 })();
 if(typeof module!=='undefined')module.exports=KS;
 
@@ -303,7 +310,7 @@ function draw(){
   if(H&&H.stage===1&&(H.st.region||H.st.on).includes(c))cl.push('reg');
   if(isWrong(c))cl.push('bad');d.className=cl.join(' ');
   const g=p.cages[P.of[c]];let h=g.cells[0]===c?`<i>${g.sum}</i>`:'';
-  if(v)h+=`<b>${v}</b>`;else{let m=s.n[c];if(show&&!m&&(x[c]||show.on.includes(c)))m=H.cand[c];if(m)h+='<s>'+[1,2,3,4,5,6,7,8,9].map(k=>m&bit(k)?`<u class="${x[c]&bit(k)?'x':dv===k?'hi':''}">${k}</u>`:'<u></u>').join('')+'</s>'}
+  if(v)h+=`<b>${v}</b>`;else{let m=s.n[c];if(show&&(H.seq&&m||!m&&(x[c]||show.on.includes(c))))m=H.cand[c];if(m)h+='<s>'+[1,2,3,4,5,6,7,8,9].map(k=>m&bit(k)?`<u class="${x[c]&bit(k)?'x':dv===k?'hi':''}">${k}</u>`:'<u></u>').join('')+'</s>'}
   d.innerHTML=h});
  const e=[];if(!show)for(const c of sel){const x=c%9*10,y=(c/9|0)*10,w=.45,L=c%9&&sel.has(c-1),R=c%9<8&&sel.has(c+1),U=sel.has(c-9),D=sel.has(c+9);if(!L)e.push(`M${x+w} ${y}v10`);if(!R)e.push(`M${x+10-w} ${y}v10`);if(!U)e.push(`M${x} ${y+w}h10`);if(!D)e.push(`M${x} ${y+10-w}h10`)}
  $('sl').setAttribute('d',e.join(''));
@@ -317,7 +324,9 @@ function panel(){const h=$('hint');$('side').className=msg||H?'h':'';
  if(msg){h.hidden=false;h.innerHTML=X+`<h3>${msg.h}</h3><p>${msg.p}</p><div>${msg.b.map((b,i)=>`<button data-i="${i}" class="${i?'':'go'}">${b[0]}</button>`).join('')}</div>`;return}
  if(!H){h.hidden=true;return}
  const t=H.st;h.hidden=false;
- h.innerHTML=X+`<h3>${t.t}</h3><p>${H.stage===1?`Look in the shaded area${t.put?' for a digit you can place':''}.`:t.text+(t.elim.length?' They are crossed out in red.':'')}</p><div>${H.stage===1?'<button class="go" data-a="show">Explain it</button>':'<button class="go" data-a="do">Apply it</button>'}</div>`}
+ if(H.seq){const n=H.seq.length;h.innerHTML=X+`<h3>${n===1?'One step':n+' steps'} to the next digit</h3><ol>${H.seq.map((q,i)=>`<li><button data-s="${i}" ${i===H.i?'aria-current="step"':''}><b>${i+1}. ${q.t}</b>${i===H.i?`<span>${q.text}</span>`:''}</button></li>`).join('')}</ol><div><button data-a="prev" ${H.i?'':'disabled'}>Back</button><button data-a="next" ${H.i<n-1?'':'disabled'}>Next</button><button class="go" data-a="do">Apply all</button></div>`;
+  const o=h.querySelector('ol'),a=o.children[H.i];o.scrollTop=a.offsetTop-o.offsetTop-(H.i?34:0);return}
+ h.innerHTML=X+`<h3>${t.t}</h3><p>${H.stage===1?`Look in the shaded area${t.put?' for a digit you can place':''}.`:t.text+(t.elim.length?' They are crossed out in red.':'')}</p><div>${H.stage===1?'<button class="go" data-a="show">Explain it</button>':'<button class="go" data-a="do">Apply it</button>'}${t.put?'':'<button data-a="all">Show all steps to next single</button>'}</div>`}
 const say=(h,p,b=[['OK',()=>{}]])=>{H=null;msg={h,p,b};draw()};
 function change(f){if(s.done)return;const b=JSON.stringify([s.v,s.n]);f();if(JSON.stringify([s.v,s.n])===b)return;undo.push(b);if(undo.length>500)undo.shift();redo=[];H=msg=null;win();save();draw()}
 // a wrong digit leaves every note alone, so erasing it brings the cell's notes back
@@ -339,10 +348,18 @@ function check(){const w=wrong();
 function hint(){if(s.done)return;const w=wrong();if(w.v.length+w.n.length)return check();
  const open=s.v.filter(v=>!v).length,un=s.v.filter((v,c)=>!v&&!s.n[c]).length;
  if(un>open*.4)return say('Fill in notes first?','Hints read your notes. Filling the empty cells with what the cage sums allow skips the routine steps.',[['Fill notes',fill],['Hint anyway',find]]);find()}
-function find(){const cand=view();let st=KS.next(P,KS.mk(cand,s.v));
- if(!st){const S=KS.mk(KS.fresh(),Array(81).fill(0));for(;;){const t=KS.next(P,S);if(!t)break;const e=t.elim.map(([c,m])=>[c,m&cand[c]]).filter(([c,m])=>m&&!s.v[c]);if(t.put?!s.v[t.put[0]]:e.length){st={...t,elim:e};break}KS.apply(S,t)}}
+// the next provable step from the solver state S; if the patterns find nothing there, take the first useful step of the full solution
+function nextStep(S){const t=KS.next(P,S);if(t)return t;const F=KS.mk(KS.fresh(),Array(81).fill(0));
+ for(let t;t=KS.next(P,F);KS.apply(F,t)){const e=t.elim.map(([c,m])=>[c,m&S.cand[c]]).filter(([c,m])=>m&&!S.val[c]);if(t.put?!S.val[t.put[0]]:e.length)return{...t,elim:e,dep:t.put?t.dep:[[],0]}}
+ return null}
+function find(){const cand=view(),st=nextStep(KS.mk(cand,s.v));
  if(!st)return say('No hint found','Try Auto notes, then ask again.');msg=null;H={st,stage:1,cand};draw()}
-function applyHint(){const {st,cand}=H;change(()=>{if(st.put)place(...st.put);for(const [c,m] of st.elim)s.n[c]=cand[c]&~m});pick(st.put?[st.put[0]]:st.elim.map(e=>e[0]));draw()}
+function findAll(){const cand=view(),S=KS.mk(cand,s.v);let seq=[],t;while(t=nextStep(S)){seq.push(t);if(t.put)break;KS.apply(S,t)}
+ if(!t)return find();seq=KS.trim(seq);
+ let c=[...cand];const at=seq.map(t=>{const now=c;c=[...c];for(const [x,m] of t.elim)c[x]&=~m;return now});
+ msg=null;H={seq,at,stage:3};go(0)}
+function go(i){H.i=i;H.st=H.seq[i];H.cand=H.at[i];draw()}
+function applyHint(){const L=H.seq||[H.st],cand=[...H.seq?H.at[0]:H.cand],st=L.at(-1);change(()=>{for(const t of L){for(const [c,m] of t.elim){cand[c]&=~m;s.n[c]=cand[c]}if(t.put)place(...t.put)}});pick(st.put?[st.put[0]]:st.elim.map(e=>e[0]));draw()}
 function open(id){if(p)save();p=PZ.find(q=>q.id===id)||PZ[0];P=KS.prepare(p.cages);s=saved(p.id);undo=[];redo=[];H=msg=null;pick([0]);save();cageArt();
  $('nm').textContent=`${TIERS[p.tier][0]} ${p.no}`;
  const list=Object.entries(p.c).filter(e=>DEF[e[0]]).sort((a,b)=>b[1]-a[1]),mx=list[0][1];
@@ -356,7 +373,7 @@ $('pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}" aria-label=
 $('pad').onclick=e=>{const b=e.target.closest('button');if(b)enter(+b.dataset.d,notes)};
 $('un').onclick=()=>step1(undo,redo);$('re').onclick=()=>step1(redo,undo);$('er').onclick=erase;$('nt').onclick=()=>{notes=true;draw()};$('sm').onclick=()=>{notes=false;draw()};$('hb').onclick=hint;$('fl').onclick=fill;
 $('rs').onclick=()=>say('Start No. '+p.no+' over?','This clears every digit, note and the timer.',[['Clear it',()=>{s=mem[p.id]=blank();undo=[];redo=[];save();clock()}],['Keep going',()=>{}]]);
-$('hint').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='x'){H=msg=null;draw();return}if(msg){const f=msg.b[+b.dataset.i][1];msg=null;f();draw();return}const a=b.dataset.a;if(a==='show'){H.stage=2;draw()}else if(a==='do')applyHint();else{H=null;draw()}};
+$('hint').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='x'){H=msg=null;draw();return}if(msg){const f=msg.b[+b.dataset.i][1];msg=null;f();draw();return}const a=b.dataset.a;if(a==='show'){H.stage=2;draw()}else if(a==='all')findAll();else if(a==='next')go(H.i+1);else if(a==='prev')go(H.i-1);else if(b.dataset.s)go(+b.dataset.s);else if(a==='do')applyHint();else{H=null;draw()}};
 $('pk').onclick=picker;$('dx').onclick=()=>$('dg').close();$('dg').onclick=e=>{const b=e.target.closest('[data-id]');if(b){open(b.dataset.id);$('dg').close()}else if(e.target===$('dg'))$('dg').close()};
 const at=e=>{const r=bd.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*9|0,y=(e.clientY-r.top)/r.height*9|0;return x<0||y<0||x>8||y>8?-1:y*9+x};
 bd.onpointerdown=e=>{const c=at(e);if(c<0)return;bd.setPointerCapture(e.pointerId);drag=c;H=msg=null;if(e.ctrlKey||e.metaKey||e.shiftKey){sel.has(c)&&sel.size>1?sel.delete(c):sel.add(c);cur=[...sel].at(-1)}else pick([c]);draw()};
